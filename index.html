@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sertifikat Penghargaan - GoCamp Gorontalo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Playfair Display, dan Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&amp;family=Great+Vibes&amp;family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variabel Tema Default: Dark Silver / Obsidian */
+        :root {
+            --bg-main: #0f1115;
+            --bg-grad-start: #181b22;
+            --bg-grad-end: #0a0b0e;
+            --accent-primary: #e2e8f0;      /* Perak terang */
+            --accent-secondary: #94a3b8;    /* Perak metalik */
+            --accent-warm: #f59e0b;         /* Aksen api unggun hangat */
+            --border-color: rgba(226, 232, 240, 0.35);
+            --border-inner: rgba(226, 232, 240, 0.18);
+            --badge-bg: rgba(255, 255, 255, 0.06);
+            --badge-border: rgba(226, 232, 240, 0.45);
+            --text-title: #f8fafc;
+            --text-body: #cbd5e1;
+            --text-muted: #94a3b8;
+            --watermark-opacity: 0.035;
+            --glow-color: rgba(245, 158, 11, 0.12);
+        }
+
+        /* Tema Kedua: Classic Gold / Obsidian */
+        [data-theme="gold"] {
+            --bg-main: #0d0c0a;
+            --bg-grad-start: #1c1812;
+            --bg-grad-end: #080705;
+            --accent-primary: #f3d082;      /* Emas terang */
+            --accent-secondary: #c99b3b;    /* Emas klasik */
+            --accent-warm: #f59e0b;
+            --border-color: rgba(243, 208, 130, 0.45);
+            --border-inner: rgba(201, 155, 59, 0.25);
+            --badge-bg: rgba(201, 155, 59, 0.1);
+            --badge-border: rgba(243, 208, 130, 0.55);
+            --text-title: #fff7e6;
+            --text-body: #e2d5be;
+            --text-muted: #b09d7e;
+            --watermark-opacity: 0.045;
+            --glow-color: rgba(201, 155, 59, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1e222b;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-script { font-family: 'Great Vibes', cursive; }
+
+        /* Pembungkus skala responsif untuk layar preview */
+        .preview-stage {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Kontainer Sertifikat dengan dimensi fisik tepat A4 Landscape (297mm x 210mm) */
+        .certificate-wrapper {
+            width: 297mm;
+            height: 210mm;
+            min-width: 297mm;
+            min-height: 210mm;
+            max-width: 297mm;
+            max-height: 210mm;
+            background: radial-gradient(circle at 50% 0%, var(--glow-color) 0%, transparent 55%),
+                        radial-gradient(circle at 50% 100%, var(--glow-color) 0%, transparent 45%),
+                        linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-main) 50%, var(--bg-grad-end) 100%);
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            transform-origin: center center;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            transition: background 0.3s ease;
+        }
+
+        /* Bingkai Ganda */
+        .frame-outer {
+            border: 1.5px solid var(--border-color);
+            position: relative;
+        }
+        .frame-inner {
+            border: 1px solid var(--border-inner);
+        }
+
+        /* Ornamen Sudut Geometris */
+        .corner {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-color: var(--accent-primary);
+            pointer-events: none;
+        }
+        .corner-tl { top: -2px; left: -2px; border-top: 3px solid; border-left: 3px solid; }
+        .corner-tr { top: -2px; right: -2px; border-top: 3px solid; border-right: 3px solid; }
+        .corner-bl { bottom: -2px; left: -2px; border-bottom: 3px solid; border-left: 3px solid; }
+        .corner-br { bottom: -2px; right: -2px; border-bottom: 3px solid; border-right: 3px solid; }
+
+        /* Garis Pembatas Metalik */
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--accent-secondary) 50%, transparent 100%);
+        }
+
+        /* Badge Nominasi */
+        .nominee-badge {
+            background-color: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: var(--accent-primary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Badge Reward */
+        .reward-badge {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px dashed var(--border-color);
+            color: var(--text-body);
+        }
+
+        /* Warna Teks Dinamis */
+        .text-theme-primary { color: var(--accent-primary); }
+        .text-theme-secondary { color: var(--accent-secondary); }
+        .text-theme-title { color: var(--text-title); }
+        .text-theme-body { color: var(--text-body); }
+        .text-theme-muted { color: var(--text-muted); }
+
+        /* Editable outline yang halus */
+        [contenteditable="true"]:hover {
+            outline: 1px dashed var(--border-color);
+            outline-offset: 4px;
+            border-radius: 4px;
+            cursor: text;
+        }
+        [contenteditable="true"]:focus {
+            outline: 1px solid var(--accent-primary);
+            outline-offset: 4px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.04);
+        /* Pengaturan Khusus Cetak / PDF Presisi A4 Landscape */
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+        @media print {
+            html, body {
+                width: 297mm !important;
+                height: 210mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                background: #0f1115 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container,
+            .preview-stage {
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+                width: 297mm !important;
+                height: 210mm !important;
+                overflow: hidden !important;
+                position: static !important;
+            }
+            .certificate-wrapper {
+                width: 297mm !important;
+                height: 210mm !important;
+                min-width: 297mm !important;
+                min-height: 210mm !important;
+                max-width: 297mm !important;
+                max-height: 210mm !important;
+                transform: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                page-break-before: avoid !important;
+                page-break-after: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            [contenteditable="true"]:hover,
+            [contenteditable="true"]:focus {
+                outline: none !important;
+                background: transparent !important;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-1\.5{margin-top:0.375rem;margin-bottom:0.375rem}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.my-2\.5{margin-top:0.625rem;margin-bottom:0.625rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-auto{margin-top:auto}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-16{height:4rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-\[1px\]{height:1px}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-16{width:4rem}.w-2\.5{width:0.625rem}.w-28{width:7rem}.w-3{width:0.75rem}.w-32{width:8rem}.w-4{width:1rem}.w-48{width:12rem}.w-64{width:16rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-5{gap:1.25rem}.overflow-x-auto{overflow-x:auto}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-500\/40{background-color:rgb(100 116 139 / 0.4)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/60{background-color:rgb(30 41 59 / 0.6)}.bg-slate-800\/90{background-color:rgb(30 41 59 / 0.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pr-2{padding-right:0.5rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.12em\]{letter-spacing:0.12em}.tracking-\[0\.15em\]{letter-spacing:0.15em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-\[0\.28em\]{letter-spacing:0.28em}.tracking-\[0\.35em\]{letter-spacing:0.35em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139 / var(--tw-placeholder-opacity, 1))}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-amber-500\/20{--tw-shadow-color:rgb(245 158 11 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.hover\:from-amber-400:hover{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 191 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-orange-400:hover{--tw-gradient-to:#fb923c var(--tw-gradient-to-position)}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:my-3{margin-top:0.75rem;margin-bottom:0.75rem}.sm\:mb-4{margin-bottom:1rem}.sm\:h-14{height:3.5rem}.sm\:h-20{height:5rem}.sm\:w-14{width:3.5rem}.sm\:w-20{width:5rem}.sm\:w-40{width:10rem}.sm\:w-44{width:11rem}.sm\:w-64{width:16rem}.sm\:w-96{width:24rem}.sm\:gap-4{gap:1rem}.sm\:p-2\.5{padding:0.625rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-10{padding-left:2.5rem;padding-right:2.5rem}.sm\:px-9{padding-left:2.25rem;padding-right:2.25rem}.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}.sm\:py-7{padding-top:1.75rem;padding-bottom:1.75rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[10px\]{font-size:10px}.sm\:text-\[11px\]{font-size:11px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:p-8{padding:2rem}.md\:px-14{padding-left:3.5rem;padding-right:3.5rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-\[0\.82rem\]{font-size:0.82rem}.md\:text-\[2\.65rem\]{font-size:2.65rem}.md\:text-\[2\.75rem\]{font-size:2.75rem}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:w-80{width:20rem}.lg\:flex-row{flex-direction:row}.lg\:border-b-0{border-bottom-width:0px}.lg\:border-r{border-right-width:1px}.lg\:p-10{padding:2.5rem}}@media (min-width: 1280px){.xl\:w-96{width:24rem}}</style></head>
+<body class="flex flex-col lg:flex-row min-h-screen">
+
+    <!-- Panel Kontrol (Disembunyikan saat dicetak) -->
+    <aside class="no-print w-full lg:w-80 xl:w-96 bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 p-6 flex flex-col gap-5 shrink-0 z-10 shadow-xl">
+        <div>
+            <div class="flex items-center gap-2 mb-1">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                <span class="text-xs font-semibold tracking-wider uppercase text-amber-400">Generator Sertifikat</span>
+            </div>
+            <h1 class="text-xl font-bold text-white">GoCamp Gorontalo</h1>
+            <p class="text-xs text-slate-400 mt-1">Ubah data di bawah atau klik langsung teks di sertifikat untuk mengedit.</p>
+        </div>
+
+        <hr class="border-slate-800">
+
+        <!-- Input Nama Penerima -->
+        <div class="flex flex-col gap-1.5">
+            <label for="inputName" class="text-xs font-medium text-slate-300">Nama / Username Roblox</label>
+            <input type="text" id="inputName" value="@UsernameRoblox" class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- Pilihan Kategori Nominasi -->
+        <div class="flex flex-col gap-1.5">
+            <label for="selectCategory" class="text-xs font-medium text-slate-300">Pilih Kategori Nominasi</label>
+            <select id="selectCategory"
+                class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+                <option value="admin">1. Nominasi Admin</option>
+                <option value="pemancing">2. Top 3 Pemancing Terbanyak</option>
+                <option value="konten">3. Nominasi Konten (#gocampvol2)</option>
+                <option value="anomali">4. Nominasi Ava TerAnomali</option>
+                <option value="donatur">5. Reward Donatur Map</option>
+            </select>
+        </div>
+
+        <!-- Pilihan Peringkat / Sub-label -->
+        <div class="flex flex-col gap-1.5">
+            <label for="selectRank" class="text-xs font-medium text-slate-300">Peringkat / Sub-Label</label>
+            <select id="selectRank"
+                class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+                <option value="TOP 1">Top 1</option>
+                <option value="TOP 2">Top 2</option>
+                <option value="TOP 3">Top 3</option>
+                <option value="JUARA 1">Juara 1</option>
+                <option value="JUARA 2">Juara 2</option>
+                <option value="JUARA 3">Juara 3</option>
+                <option value="">Tanpa Label Peringkat</option>
+                <option value="custom">Kustom (Ketik Sendiri)</option>
+            </select>
+            <input type="text" id="inputCustomRank" placeholder="Contoh: FAVORIT PLAYER"
+                class="hidden w-full mt-1 px-3.5 py-2 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- Deskripsi Sertifikat (Auto / Manual) -->
+        <div class="flex flex-col gap-1.5">
+            <label for="inputDesc" class="text-xs font-medium text-slate-300">Deskripsi Apresiasi</label>
+            <textarea id="inputDesc" rows="3"
+                class="w-full px-3.5 py-2 bg-slate-800/90 border border-slate-700 rounded-lg text-xs text-white leading-relaxed focus:outline-none focus:border-amber-500 transition resize-none">Atas dedikasi dan kontribusi terbaik sebagai Admin favorit pilihan player GoCamp Gorontalo (Top 3 Admin paling banyak like).</textarea>
+        </div>
+
+        <!-- Toggle Reward Badge -->
+        <div class="flex items-center justify-between bg-slate-800/60 border border-slate-700/80 px-3.5 py-2.5 rounded-lg">
+            <label for="toggleReward" class="text-xs font-medium text-slate-300 cursor-pointer">Tampilkan Badge Reward</label>
+            <input type="checkbox" id="toggleReward" checked
+                class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
+        </div>
+
+        <!-- Input Sub-Event / Vol -->
+        <div class="flex flex-col gap-1.5">
+            <label for="inputEvent" class="text-xs font-medium text-slate-300">Judul Event / Edisi</label>
+            <input type="text" id="inputEvent" value="VOL. 2 • DECEMBER 2026"
+                class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- Input Tanggal & Lokasi -->
+        <div class="flex flex-col gap-1.5">
+            <label for="inputDate" class="text-xs font-medium text-slate-300">Lokasi & Tanggal</label>
+            <input type="text" id="inputDate" value="Gorontalo, Desember 2026"
+                class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- Input Nama Penanda Tangan -->
+        <div class="flex flex-col gap-1.5">
+            <label for="inputSigner" class="text-xs font-medium text-slate-300">Nama / Jabatan Penanda Tangan</label>
+            <input type="text" id="inputSigner" value="Founder / Koordinator GoCamp Gorontalo"
+                class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- Input Nomor Sertifikat -->
+        <div class="flex flex-col gap-1.5">
+            <label for="inputCertNo" class="text-xs font-medium text-slate-300">Nomor Sertifikat</label>
+            <input type="text" id="inputCertNo" value="GCG-ADM-2026-001"
+                class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- Input Sub-Event / Vol -->
+        <div class="flex flex-col gap-1.5">
+            <label for="inputEvent" class="text-xs font-medium text-slate-300">Judul Event / Edisi</label>
+            <input type="text" id="inputEvent" value="VOL. 2 • DECEMBER 2026" class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- Input Tanggal & Lokasi -->
+        <div class="flex flex-col gap-1.5">
+            <label for="inputDate" class="text-xs font-medium text-slate-300">Lokasi &amp; Tanggal</label>
+            <input type="text" id="inputDate" value="Gorontalo, 20 Desember 2026" class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- Input Nomor Sertifikat -->
+        <div class="flex flex-col gap-1.5">
+            <label for="inputCertNo" class="text-xs font-medium text-slate-300">Nomor Sertifikat</label>
+            <input type="text" id="inputCertNo" value="GCG-ADM-2026-001" class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- Pilihan Tema Warna -->
+        <div class="flex flex-col gap-2">
+            <span class="text-xs font-medium text-slate-300">Tema Warna Sertifikat</span>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="btnThemeSilver" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border-2 border-slate-200 bg-slate-800 text-xs font-semibold text-white transition">
+                    <span class="w-3 h-3 rounded-full bg-slate-300 inline-block"></span>
+                    Dark Silver
+                </button>
+                <button type="button" id="btnThemeGold" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-slate-700 bg-slate-800/60 text-xs font-semibold text-slate-300 hover:border-amber-400 transition">
+                    <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+                    Classic Gold
+                </button>
+            </div>
+        </div>
+
+        <!-- Tombol Cetak / Simpan PDF -->
+        <div class="mt-auto pt-4 flex flex-col gap-2">
+            <button type="button" onclick="window.print()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                </svg>
+                Cetak / Simpan PDF (A4)
+            </button>
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-lg p-2.5 text-[11px] text-slate-300 leading-relaxed">
+                <p class="font-semibold text-amber-400 mb-1">Panduan Cetak Presisi A4:</p>
+                <ul class="list-disc list-inside space-y-0.5 text-slate-400">
+                    <li>Layout: <b>Landscape</b> • Kertas: <b>A4</b></li>
+                    <li>Margin: <b>None / Tidak ada</b></li>
+                    <li>Centang <b>Background graphics / Grafis latar belakang</b></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Area Pratinjau Sertifikat -->
+    <main class="print-container flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-hidden min-h-[420px]">
+        <div id="previewStage" class="preview-stage">
+            <div id="certificate" class="certificate-wrapper rounded-sm p-8 flex flex-col" data-theme="silver">
+                <path d="M55 72C40 65 30 70 25 80M55 72C42 56 35 50 24 52M55 72C55 54 62 46 72 48M55 72C68 62 78 66 84 74" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                <!-- Api Unggun Tengah -->
+                <path d="M100 78C100 78 82 102 82 118C82 128 90 135 100 135C110 135 118 128 118 118C118 102 100 78 100 78Z" stroke="currentColor" stroke-width="2.5"></path>
+                <path d="M100 98C100 98 91 112 91 120C91 125 95 129 100 129C105 129 109 125 109 120C109 112 100 98 100 98Z" fill="currentColor" opacity="0.5"></path>
+                <!-- Kayu Bakar -->
+                <path d="M74 142L126 130M74 130L126 142" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"></path>
+                <!-- Siluet Pohon Kelapa Kanan -->
+                <path d="M142 145C140 115 138 95 145 72" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M145 72C160 65 170 70 175 80M145 72C158 56 165 50 176 52M145 72C145 54 138 46 128 48M145 72C132 62 122 66 116 74" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+
+            <!-- Bingkai Luar -->
+            <div class="frame-outer flex-1 p-2 sm:p-2.5 flex flex-col">
+                <!-- Ornamen Sudut -->
+                <div class="corner corner-tl"></div>
+                <div class="corner corner-tr"></div>
+                <div class="corner corner-bl"></div>
+                <div class="corner corner-br"></div>
+
+                <!-- Bingkai Dalam -->
+                <div class="frame-inner flex-1 px-6 sm:px-10 md:px-14 py-5 sm:py-7 flex flex-col items-center justify-between text-center relative z-10">
+                    
+                    <!-- HEADER: Logo & Nama Komunitas -->
+                    <header class="flex flex-col items-center">
+                        <!-- Logo SVG Api Unggun & Pohon Kelapa -->
+                        <div class="mb-2 flex items-center justify-center">
+                            <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Lingkaran Logo -->
+                                <circle cx="50" cy="50" r="44" stroke="var(--accent-primary)" stroke-width="1.8" opacity="0.9"></circle>
+                                <circle cx="50" cy="50" r="39" stroke="var(--accent-secondary)" stroke-width="0.7" stroke-dasharray="3 2" opacity="0.7"></circle>
+                                <!-- Bintang Kecil -->
+                                <circle cx="50" cy="18" r="1.5" fill="var(--accent-primary)"></circle>
+                                <circle cx="32" cy="24" r="1" fill="var(--accent-secondary)"></circle>
+                                <circle cx="68" cy="24" r="1" fill="var(--accent-secondary)"></circle>
+                                <!-- Pohon Kelapa Kiri -->
+                                <path d="M27 71C28 58 29 48 25 38" stroke="var(--accent-primary)" stroke-width="1.8" stroke-linecap="round"></path>
+                                <path d="M25 38C18 35 14 38 12 42M25 38C20 31 17 29 13 30M25 38C26 30 30 28 34 30M25 38C31 35 35 37 37 40" stroke="var(--accent-primary)" stroke-width="1.4" stroke-linecap="round"></path>
+                                <!-- Api Unggun (dengan aksen hangat) -->
+                                <path d="M50 32C50 32 39 46 39 55C39 61 44 65 50 65C56 65 61 61 61 55C61 46 50 32 50 32Z" fill="url(#fireGrad)" stroke="var(--accent-primary)" stroke-width="1.2"></path>
+                                <path d="M50 45C50 45 45 53 45 58C45 61 47 63 50 63C53 63 55 61 55 58C55 53 50 45 50 45Z" fill="#fef3c7" opacity="0.9"></path>
+                                <!-- Kayu Bakar -->
+                                <path d="M36 72L64 64M36 64L64 72" stroke="var(--accent-primary)" stroke-width="2.4" stroke-linecap="round"></path>
+                                <!-- Pohon Kelapa Kanan -->
+                                <path d="M73 71C72 58 71 48 75 38" stroke="var(--accent-primary)" stroke-width="1.8" stroke-linecap="round"></path>
+                                <path d="M75 38C82 35 86 38 88 42M75 38C80 31 83 29 87 30M75 38C74 30 70 28 66 30M75 38C69 35 65 37 63 40" stroke="var(--accent-primary)" stroke-width="1.4" stroke-linecap="round"></path>
+                                <defs>
+                                    <linearGradient id="fireGrad" x1="50" y1="32" x2="50" y2="65" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#f59e0b"></stop>
+                                        <stop offset="1" stop-color="#ea580c"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <h2 class="font-cinzel text-sm sm:text-base md:text-lg font-bold tracking-[0.28em] text-theme-primary">
+                            GOCAMP GORONTALO
+                        </h2>
+                        <p id="certEvent" contenteditable="true" class="text-[10px] sm:text-[11px] tracking-[0.35em] text-theme-secondary uppercase mt-0.5 font-medium">
+                            VOL. 2 • DECEMBER 2026
+                        </p>
+                    </header>
+
+                    <!-- MAIN CONTENT: Judul & Penerima -->
+                    <section class="w-full flex flex-col items-center my-2">
+                        <h1 class="font-cinzel text-2xl sm:text-4xl md:text-[2.65rem] font-bold tracking-[0.12em] text-theme-title leading-tight">
+                            SERTIFIKAT PENGHARGAAN
+                        </h1>
+                        <div class="w-48 sm:w-64 divider-line my-2.5 sm:my-3"></div>
+
+                        <p class="font-playfair italic text-xs sm:text-sm md:text-base text-theme-body tracking-wide">
+                            Dengan bangga diberikan kepada:
+                        </p>
+
+                        <!-- Nama Penerima (Bisa diedit langsung) -->
+                        <div class="my-2 sm:my-3 w-full max-w-2xl">
+                            <div id="certName" contenteditable="true" class="font-playfair text-2xl sm:text-4xl md:text-[2.75rem] font-bold text-theme-primary tracking-wide leading-tight px-2">
+                                @UsernameRoblox
+                            </div>
+                            <div class="w-64 sm:w-96 divider-line mx-auto mt-2"></div>
+                        </div>
+
+                        <!-- Kategori Nominasi -->
+                        <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-theme-muted mt-1 mb-2 font-medium">
+                            Sebagai Penerima Penghargaan Kategori:
+                        </p>
+                        <div class="nominee-badge px-6 sm:px-9 py-1.5 sm:py-2 rounded-full mb-2.5 sm:mb-3 inline-flex items-center gap-2">
+                            <span id="certRank" class="font-cinzel text-xs sm:text-sm font-extrabold tracking-[0.15em] uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">
+                                TOP 1
+                            </span>
+                            <span id="certCategory" contenteditable="true"
+                                class="font-cinzel text-xs sm:text-sm md:text-base font-bold tracking-[0.14em] uppercase">
+                                Nominasi Admin
+                            </span>
+                        </div>
+
+                        <!-- Deskripsi Penghargaan -->
+                        <p id="certDesc" contenteditable="true"
+                            class="text-[11px] sm:text-xs md:text-[0.82rem] text-theme-body max-w-xl leading-relaxed font-light mb-2.5">
+                            Atas dedikasi dan kontribusi terbaik sebagai Admin favorit pilihan player GoCamp Gorontalo (Top 3 Admin paling banyak like).
+                        </p>
+
+                        <!-- Badge Reward Opsional -->
+                        <div id="rewardContainer" class="reward-badge inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-[10px] sm:text-[11px] tracking-wide">
+                            <span class="font-semibold text-theme-primary uppercase tracking-wider">Reward:</span>
+                            <span id="certReward" contenteditable="true">Sertifikat Apresiasi + Robux + Uang Tunai (Opsional) + Icon Khusus (Top 1)</span>
+                        </div>
+                    </section>
+
+                    <!-- FOOTER: Tanggal, Seal Badge, Tanda Tangan -->
+                    <footer class="w-full grid grid-cols-3 items-end gap-2 sm:gap-4 mt-2 pt-2">
+                        
+                        <!-- Kiri: Tanggal & Nomor Sertifikat -->
+                        <div class="text-left flex flex-col justify-end">
+                            <p id="certDate" contenteditable="true" class="text-[11px] sm:text-xs font-medium text-theme-title">
+                                Gorontalo, Desember 2026
+                            </p>
+                            <div class="w-28 sm:w-40 h-[1px] bg-slate-500/40 my-1.5"></div>
+                            <p class="text-[9px] sm:text-[10px] tracking-widest uppercase text-theme-muted">
+                                No. <span id="certNo" contenteditable="true">GCG-ADM-2026-001</span>
+                            </p>
+                        </div>
+
+                        <!-- Tengah: Seal Badge Resmi SVG -->
+                        <div class="flex flex-col items-center justify-center">
+                            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Gerigi Segel -->
+                                <circle cx="60" cy="60" r="46" stroke="var(--accent-primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                <circle cx="60" cy="60" r="39" fill="var(--badge-bg)" stroke="var(--accent-secondary)" stroke-width="1.5"/>
+                                <circle cx="60" cy="60" r="33" stroke="var(--accent-primary)" stroke-width="0.7" opacity="0.6"/>
+                                <!-- Teks Melingkar / Tengah -->
+                                <text x="60" y="51" text-anchor="middle" fill="var(--accent-primary)" font-family="Cinzel, serif" font-size="8.5" font-weight="700" letter-spacing="1.5">OFFICIAL</text>
+                                <text x="60" y="64" text-anchor="middle" fill="var(--accent-primary)" font-family="Cinzel, serif" font-size="11" font-weight="800" letter-spacing="1">NOMINEE</text>
+                                <text x="60" y="75" text-anchor="middle" fill="var(--accent-secondary)" font-family="Inter, sans-serif" font-size="7" font-weight="600" letter-spacing="1.5">2026</text>
+                                <!-- Pita Bawah -->
+                                <path d="M46 98L52 114L60 107L68 114L74 98" stroke="var(--accent-primary)" stroke-width="1.5" fill="var(--badge-bg)"/>
+                            </svg>
+                        </div>
+
+                        <!-- Kanan: Tanda Tangan Founder / Koordinator -->
+                        <div class="text-right flex flex-col items-end justify-end">
+                            <!-- Tanda tangan bergaya kaligrafi -->
+                            <div contenteditable="true" class="font-script text-xl sm:text-2xl md:text-3xl text-theme-primary leading-none pr-2 mb-0.5 select-none">
+                                GoCamp Team
+                            </div>
+                            <div class="w-32 sm:w-44 h-[1px] bg-slate-500/40 my-1.5"></div>
+                            <p id="certSigner" contenteditable="true" class="text-[10px] sm:text-[11px] font-semibold text-theme-title tracking-wide">
+                                Founder / Koordinator GoCamp Gorontalo
+                            </p>
+                            <p class="text-[9px] sm:text-[10px] text-theme-muted tracking-wider uppercase">
+                                Official Award 2026
+                            </p>
+                        </div>
+
+                    </footer>
+
+                </div>
+            </div>
+        </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Data Kategori Nominasi GoCamp Gorontalo
+        const nominationData = {
+            admin: {
+                title: 'Nominasi Admin',
+                desc: 'Atas dedikasi dan kontribusi terbaik sebagai Admin favorit pilihan player GoCamp Gorontalo (Top 3 Admin paling banyak like).',
+                reward: 'Sertifikat Apresiasi + Robux + Uang Tunai (Opsional) + Icon Khusus (Top 1)',
+                prefix: 'GCG-ADM-2026-001'
+            },
+            pemancing: {
+                title: 'Top 3 Pemancing Terbanyak',
+                desc: 'Atas pencapaian luar biasa masuk dalam jajaran Top 3 papan leaderboard Pemancing Terbanyak di map GoCamp Gorontalo.',
+                reward: 'Sertifikat Apresiasi + Robux + Uang Tunai (Opsional) + Icon Pemancing',
+                prefix: 'GCG-FISH-2026-001'
+            },
+            konten: {
+                title: 'Nominasi Konten (#gocampvol2)',
+                desc: 'Atas kreativitas dan karya video terbaik dengan hashtag #gocampvol2 yang terpilih melalui voting seluruh player.',
+                reward: 'Icon Khusus Creator (Top 3 dalam map)',
+                prefix: 'GCG-CNT-2026-001'
+            },
+            anomali: {
+                title: 'Nominasi Ava TerAnomali',
+                desc: 'Atas keunikan avatar pilihan internal pengurus yang terpilih melalui voting seluruh player GoCamp Gorontalo.',
+                reward: 'Robux',
+                prefix: 'GCG-ANM-2026-001'
+            },
+            donatur: {
+                title: 'Reward Donatur Map',
+                desc: 'Atas dukungan dan kontribusi luar biasa sebagai Top 3 Donatur pada papan leaderboard map GoCamp Gorontalo.',
+                reward: 'Sertifikat Apresiasi',
+                prefix: 'GCG-DNR-2026-001'
+            }
+        };
+
+        // Referensi Elemen Kontrol
+        const inputName = document.getElementById('inputName');
+        const selectCategory = document.getElementById('selectCategory');
+        const selectRank = document.getElementById('selectRank');
+        const inputCustomRank = document.getElementById('inputCustomRank');
+        const inputDesc = document.getElementById('inputDesc');
+        const toggleReward = document.getElementById('toggleReward');
+        const inputEvent = document.getElementById('inputEvent');
+        const inputDate = document.getElementById('inputDate');
+        const inputSigner = document.getElementById('inputSigner');
+        const inputCertNo = document.getElementById('inputCertNo');
+        const btnThemeSilver = document.getElementById('btnThemeSilver');
+        const btnThemeGold = document.getElementById('btnThemeGold');
+
+        // Referensi Elemen di Sertifikat
+        const certificate = document.getElementById('certificate');
+        const certName = document.getElementById('certName');
+        const certRank = document.getElementById('certRank');
+        const certCategory = document.getElementById('certCategory');
+        const certDesc = document.getElementById('certDesc');
+        const rewardContainer = document.getElementById('rewardContainer');
+        const certReward = document.getElementById('certReward');
+        const certEvent = document.getElementById('certEvent');
+        const certDate = document.getElementById('certDate');
+        const certSigner = document.getElementById('certSigner');
+        const certNo = document.getElementById('certNo');
+
+        // Sinkronisasi Input -> Sertifikat
+        inputName.addEventListener('input', (e) => {
+            certName.textContent = e.target.value || '@UsernameRoblox';
+        });
+
+        selectCategory.addEventListener('change', (e) => {
+            const data = nominationData[e.target.value];
+            if (data) {
+                certCategory.textContent = data.title;
+                certDesc.textContent = data.desc;
+                inputDesc.value = data.desc;
+                certReward.textContent = data.reward;
+                inputCertNo.value = data.prefix;
+                certNo.textContent = data.prefix;
+            }
+        });
+
+        selectRank.addEventListener('change', (e) => {
+            if (e.target.value === 'custom') {
+                inputCustomRank.classList.remove('hidden');
+                inputCustomRank.focus();
+                certRank.classList.remove('hidden');
+                certRank.textContent = inputCustomRank.value || 'TOP 1';
+            } else if (e.target.value === '') {
+                inputCustomRank.classList.add('hidden');
+                certRank.classList.add('hidden');
+            } else {
+                inputCustomRank.classList.add('hidden');
+                certRank.classList.remove('hidden');
+                certRank.textContent = e.target.value;
+            }
+        });
+
+        inputCustomRank.addEventListener('input', (e) => {
+            certRank.textContent = e.target.value || 'TOP 1';
+        });
+
+        inputDesc.addEventListener('input', (e) => {
+            certDesc.textContent = e.target.value;
+        });
+
+        toggleReward.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                rewardContainer.classList.remove('hidden');
+                rewardContainer.classList.add('inline-flex');
+            } else {
+                rewardContainer.classList.add('hidden');
+                rewardContainer.classList.remove('inline-flex');
+            }
+        });
+
+        inputEvent.addEventListener('input', (e) => {
+            certEvent.textContent = e.target.value || 'VOL. 2 • DECEMBER 2026';
+        });
+
+        inputDate.addEventListener('input', (e) => {
+            certDate.textContent = e.target.value || 'Gorontalo, Desember 2026';
+        });
+
+        inputSigner.addEventListener('input', (e) => {
+            certSigner.textContent = e.target.value || 'Founder / Koordinator GoCamp Gorontalo';
+        });
+
+        inputCertNo.addEventListener('input', (e) => {
+            certNo.textContent = e.target.value || 'GCG-ADM-2026-001';
+        });
+
+        // Sinkronisasi balik jika user mengedit langsung di sertifikat
+        certName.addEventListener('input', () => inputName.value = certName.textContent);
+        certDesc.addEventListener('input', () => inputDesc.value = certDesc.textContent);
+        certEvent.addEventListener('input', () => inputEvent.value = certEvent.textContent);
+        certDate.addEventListener('input', () => inputDate.value = certDate.textContent);
+        certSigner.addEventListener('input', () => inputSigner.value = certSigner.textContent);
+        certNo.addEventListener('input', () => inputCertNo.value = certNo.textContent);
+
+        // Fungsi Ganti Tema Warna
+        function setTheme(theme) {
+            certificate.setAttribute('data-theme', theme);
+            if (theme === 'silver') {
+                btnThemeSilver.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border-2 border-slate-200 bg-slate-800 text-xs font-semibold text-white transition';
+                btnThemeGold.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-slate-700 bg-slate-800/60 text-xs font-semibold text-slate-300 hover:border-amber-400 transition';
+            } else {
+                btnThemeGold.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border-2 border-amber-400 bg-slate-800 text-xs font-semibold text-amber-300 transition';
+                btnThemeSilver.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-slate-700 bg-slate-800/60 text-xs font-semibold text-slate-300 hover:border-slate-300 transition';
+            }
+        }
+
+        btnThemeSilver.addEventListener('click', () => setTheme('silver'));
+        btnThemeGold.addEventListener('click', () => setTheme('gold'));
+
+        // Fungsi skala otomatis agar ukuran fisik A4 (297mm x 210mm) pas di layar preview
+        function scaleCertificatePreview() {
+            const container = document.querySelector('.print-container');
+            if (!container || !certificate) return;
+
+            // Dimensi fisik A4 landscape dalam piksel (96 DPI: 297mm ≈ 1122.52px, 210mm ≈ 793.7px)
+            const certW = certificate.offsetWidth || 1122.52;
+            const certH = certificate.offsetHeight || 793.7;
+
+            const style = window.getComputedStyle(container);
+            const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+            const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+
+            const availW = Math.max(container.clientWidth - padX, 200);
+            const availH = Math.max(container.clientHeight - padY, 200);
+
+            const scale = Math.min(availW / certW, availH / certH, 1);
+            certificate.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener('load', scaleCertificatePreview);
+        window.addEventListener('resize', scaleCertificatePreview);
+        scaleCertificatePreview();
+    </script>
+
+</body></html>
