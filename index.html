@@ -9,6 +9,9 @@
     <title>Sertifikat Penghargaan - GoCamp Gorontalo</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2canvas & jsPDF untuk Download PNG & PDF (Background Utuh) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <!-- Google Fonts: Cinzel, Playfair Display, dan Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -158,12 +161,19 @@
             outline-offset: 4px;
             border-radius: 4px;
             background: rgba(255, 255, 255, 0.04);
+        }
+
         /* Pengaturan Khusus Cetak / PDF Presisi A4 Landscape */
         @page {
             size: A4 landscape;
             margin: 0;
         }
         @media print {
+            *, html, body, .certificate-wrapper {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
             html, body {
                 width: 297mm !important;
                 height: 210mm !important;
@@ -171,9 +181,6 @@
                 padding: 0 !important;
                 overflow: hidden !important;
                 background: #0f1115 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-                color-adjust: exact !important;
             }
             .no-print {
                 display: none !important;
@@ -241,7 +248,7 @@
             <select id="selectCategory"
                 class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
                 <option value="admin">1. Nominasi Admin</option>
-                <option value="pemancing">2. Top 3 Pemancing Terbanyak</option>
+                <option value="pemancing">2. Top 10 Pemancing Terbanyak</option>
                 <option value="konten">3. Nominasi Konten (#gocampvol2)</option>
                 <option value="anomali">4. Nominasi Ava TerAnomali</option>
                 <option value="donatur">5. Reward Donatur Map</option>
@@ -290,7 +297,7 @@
         <!-- Input Tanggal & Lokasi -->
         <div class="flex flex-col gap-1.5">
             <label for="inputDate" class="text-xs font-medium text-slate-300">Lokasi & Tanggal</label>
-            <input type="text" id="inputDate" value="Gorontalo, Desember 2026"
+            <input type="text" id="inputDate" value="Gorontalo, 24 Desember 2026"
                 class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
         </div>
 
@@ -308,55 +315,47 @@
                 class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
         </div>
 
-        <!-- Input Sub-Event / Vol -->
-        <div class="flex flex-col gap-1.5">
-            <label for="inputEvent" class="text-xs font-medium text-slate-300">Judul Event / Edisi</label>
-            <input type="text" id="inputEvent" value="VOL. 2 • DECEMBER 2026" class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
-        </div>
-
-        <!-- Input Tanggal & Lokasi -->
-        <div class="flex flex-col gap-1.5">
-            <label for="inputDate" class="text-xs font-medium text-slate-300">Lokasi &amp; Tanggal</label>
-            <input type="text" id="inputDate" value="Gorontalo, 20 Desember 2026" class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
-        </div>
-
-        <!-- Input Nomor Sertifikat -->
-        <div class="flex flex-col gap-1.5">
-            <label for="inputCertNo" class="text-xs font-medium text-slate-300">Nomor Sertifikat</label>
-            <input type="text" id="inputCertNo" value="GCG-ADM-2026-001" class="w-full px-3.5 py-2.5 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
-        </div>
-
         <!-- Pilihan Tema Warna -->
         <div class="flex flex-col gap-2">
             <span class="text-xs font-medium text-slate-300">Tema Warna Sertifikat</span>
             <div class="grid grid-cols-2 gap-2.5">
                 <button type="button" id="btnThemeSilver" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border-2 border-slate-200 bg-slate-800 text-xs font-semibold text-white transition">
-                    <span class="w-3 h-3 rounded-full bg-slate-300 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-slate-300"></span>
                     Dark Silver
                 </button>
                 <button type="button" id="btnThemeGold" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-slate-700 bg-slate-800/60 text-xs font-semibold text-slate-300 hover:border-amber-400 transition">
-                    <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
                     Classic Gold
                 </button>
             </div>
         </div>
 
-        <!-- Tombol Cetak / Simpan PDF -->
-        <div class="mt-auto pt-4 flex flex-col gap-2">
-            <button type="button" onclick="window.print()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+        <!-- Tombol Cetak / Download PDF / Download PNG -->
+        <div class="mt-auto pt-4 flex flex-col gap-2.5">
+            <button type="button" onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
                 </svg>
-                Cetak / Simpan PDF (A4)
+                Cetak / Print (A4)
             </button>
-            <div class="bg-slate-800/70 border border-slate-700/80 rounded-lg p-2.5 text-[11px] text-slate-300 leading-relaxed">
-                <p class="font-semibold text-amber-400 mb-1">Panduan Cetak Presisi A4:</p>
-                <ul class="list-disc list-inside space-y-0.5 text-slate-400">
-                    <li>Layout: <b>Landscape</b> • Kertas: <b>A4</b></li>
-                    <li>Margin: <b>None / Tidak ada</b></li>
-                    <li>Centang <b>Background graphics / Grafis latar belakang</b></li>
-                </ul>
-            </div>
+
+            <button type="button" id="btnDownloadPDF" onclick="downloadPDF()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <span>Download PDF (Background Utuh)</span>
+            </button>
+
+            <button type="button" id="btnDownloadPNG" onclick="downloadPNG()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span>Download Gambar (PNG)</span>
+            </button>
+
+            <p class="text-[11px] text-slate-400 leading-relaxed bg-slate-800/60 border border-slate-700/80 rounded-lg p-2.5">
+                <strong class="text-amber-400">Tips:</strong> Jika background tidak muncul di dialog print browser, centang opsi <b>"Grafis latar belakang"</b> / <b>"Background graphics"</b>.
+            </p>
         </div>
     </aside>
 
@@ -478,7 +477,7 @@
                         <!-- Kiri: Tanggal & Nomor Sertifikat -->
                         <div class="text-left flex flex-col justify-end">
                             <p id="certDate" contenteditable="true" class="text-[11px] sm:text-xs font-medium text-theme-title">
-                                Gorontalo, Desember 2026
+                                Gorontalo, 24 Desember 2026
                             </p>
                             <div class="w-28 sm:w-40 h-[1px] bg-slate-500/40 my-1.5"></div>
                             <p class="text-[9px] sm:text-[10px] tracking-widest uppercase text-theme-muted">
@@ -532,24 +531,24 @@
             admin: {
                 title: 'Nominasi Admin',
                 desc: 'Atas dedikasi dan kontribusi terbaik sebagai Admin favorit pilihan player GoCamp Gorontalo (Top 3 Admin paling banyak like).',
-                reward: 'Sertifikat Apresiasi + Robux + Uang Tunai (Opsional) + Icon Khusus (Top 1)',
+                reward: 'Sertifikat Apresiasi + Robux + Uang Tunai (Opsional) + Top 1 Icon Khusus',
                 prefix: 'GCG-ADM-2026-001'
             },
             pemancing: {
-                title: 'Top 3 Pemancing Terbanyak',
-                desc: 'Atas pencapaian luar biasa masuk dalam jajaran Top 3 papan leaderboard Pemancing Terbanyak di map GoCamp Gorontalo.',
-                reward: 'Sertifikat Apresiasi + Robux + Uang Tunai (Opsional) + Icon Pemancing',
+                title: 'Top 10 Pemancing Terbanyak',
+                desc: 'Atas pencapaian luar biasa masuk dalam jajaran 10 urutan papan leaderboard dengan perolehan ikan terbanyak di map GoCamp Gorontalo.',
+                reward: '1–3: Sertifikat + Robux + Uang Tunai (Opsional) + Icon Pemancing | 4–10: Robux',
                 prefix: 'GCG-FISH-2026-001'
             },
             konten: {
                 title: 'Nominasi Konten (#gocampvol2)',
                 desc: 'Atas kreativitas dan karya video terbaik dengan hashtag #gocampvol2 yang terpilih melalui voting seluruh player.',
-                reward: 'Icon Khusus Creator (Top 3 dalam map)',
+                reward: 'Icon Khusus Creator (hanya 3 icon dalam map)',
                 prefix: 'GCG-CNT-2026-001'
             },
             anomali: {
                 title: 'Nominasi Ava TerAnomali',
-                desc: 'Atas keunikan avatar pilihan internal pengurus yang terpilih melalui voting seluruh player GoCamp Gorontalo.',
+                desc: 'Atas keunikan avatar dari 5 player pilihan internal pengurus yang terpilih melalui voting seluruh player GoCamp Gorontalo.',
                 reward: 'Robux',
                 prefix: 'GCG-ANM-2026-001'
             },
@@ -675,8 +674,8 @@
             }
         }
 
-        btnThemeSilver.addEventListener('click', () => setTheme('silver'));
-        btnThemeGold.addEventListener('click', () => setTheme('gold'));
+        btnThemeSilver?.addEventListener('click', () => setTheme('silver'));
+        btnThemeGold?.addEventListener('click', () => setTheme('gold'));
 
         // Fungsi skala otomatis agar ukuran fisik A4 (297mm x 210mm) pas di layar preview
         function scaleCertificatePreview() {
@@ -701,6 +700,109 @@
         window.addEventListener('load', scaleCertificatePreview);
         window.addEventListener('resize', scaleCertificatePreview);
         scaleCertificatePreview();
+
+        // Helper: Capture sertifikat pada ukuran asli A4 (tanpa CSS scale preview)
+        async function captureCertificate(scaleFactor) {
+            const prevTransform = certificate.style.transform;
+            const prevBorderRadius = certificate.style.borderRadius;
+            const prevBoxShadow = certificate.style.boxShadow;
+
+            // Lepas transform sementara agar hasil capture presisi A4
+            certificate.style.transform = 'none';
+            certificate.style.borderRadius = '0';
+            certificate.style.boxShadow = 'none';
+
+            // Pastikan web fonts sudah selesai dimuat
+            if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+            }
+
+            const theme = certificate.getAttribute('data-theme');
+            const bgColor = theme === 'gold' ? '#0d0c0a' : '#0f1115';
+
+            try {
+                const canvas = await html2canvas(certificate, {
+                    scale: scaleFactor,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: bgColor,
+                    logging: false
+                });
+                return canvas;
+            } finally {
+                // Kembalikan tampilan preview
+                certificate.style.transform = prevTransform;
+                certificate.style.borderRadius = prevBorderRadius;
+                certificate.style.boxShadow = prevBoxShadow;
+            }
+        }
+
+        // Helper: Buat nama file aman dari nama penerima
+        function getSafeFileName(ext) {
+            const rawName = (certName.textContent || 'Penerima').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+            return `Sertifikat_GoCamp_${rawName}.${ext}`;
+        }
+
+        // Download PDF (A4 Landscape dengan background 100% utuh)
+        async function downloadPDF() {
+            const btn = document.getElementById('btnDownloadPDF');
+            const label = btn.querySelector('span');
+            const originalText = label.textContent;
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-wait');
+            label.textContent = 'Memproses PDF...';
+
+            try {
+                const canvas = await captureCertificate(2);
+                const imgData = canvas.toDataURL('image/png', 1.0);
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'landscape',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                pdf.addImage(imgData, 'PNG', 0, 0, 297, 210, undefined, 'FAST');
+                pdf.save(getSafeFileName('pdf'));
+            } catch (err) {
+                console.error('Gagal membuat PDF:', err);
+                label.textContent = 'Gagal! Coba lagi';
+                setTimeout(() => label.textContent = originalText, 2500);
+                return;
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-wait');
+            }
+            label.textContent = originalText;
+        }
+
+        // Download Gambar PNG (Resolusi Tinggi)
+        async function downloadPNG() {
+            const btn = document.getElementById('btnDownloadPNG');
+            const label = btn.querySelector('span');
+            const originalText = label.textContent;
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-wait');
+            label.textContent = 'Memproses PNG...';
+
+            try {
+                const canvas = await captureCertificate(3);
+                const link = document.createElement('a');
+                link.download = getSafeFileName('png');
+                link.href = canvas.toDataURL('image/png', 1.0);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (err) {
+                console.error('Gagal membuat PNG:', err);
+                label.textContent = 'Gagal! Coba lagi';
+                setTimeout(() => label.textContent = originalText, 2500);
+                return;
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-wait');
+            }
+            label.textContent = originalText;
+        }
     </script>
 
 </body></html>
