@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generator Sertifikat A4 - GoCamp Gorontalo Vol. 2</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- jsPDF (Hanya untuk menyisipkan gambar Canvas ke PDF A4 Landscape presisi 297x210mm) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <!-- Google Fonts: Cinzel, Playfair Display, Plus Jakarta Sans, Great Vibes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,24 +18,11 @@
             margin: 0;
             padding: 0;
         }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-        /* Custom scrollbar untuk sidebar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
-
-        /* Canvas responsif menjaga rasio tepat A4 Landscape (3508 / 2480 ≈ 1.4145) */
         #certCanvas {
             width: 100%;
             height: auto;
@@ -50,15 +34,9 @@
             background: #0f1115;
         }
 
-        /* Container cetak khusus untuk Print A4 Landscape full-bleed */
-        #printOnlyContainer {
-            display: none;
-        }
+        #printOnlyContainer { display: none; }
 
-        @page {
-            size: A4 landscape;
-            margin: 0;
-        }
+        @page { size: A4 landscape; margin: 0; }
 
         @media print {
             html, body {
@@ -71,9 +49,7 @@
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
-            .no-print {
-                display: none !important;
-            }
+            .no-print { display: none !important; }
             #printOnlyContainer {
                 display: block !important;
                 position: fixed !important;
@@ -103,7 +79,7 @@
                 <span class="text-[11px] font-bold tracking-widest uppercase text-amber-400">Canvas Engine • 300 DPI A4</span>
             </div>
             <h1 class="text-xl font-bold text-white leading-tight">GoCamp Gorontalo</h1>
-            <p class="text-xs text-slate-400 mt-1">Overlay Sertifikat (<b class="text-slate-300">GoCamp Gorontalo</b>). Perhatikan semua sesuai Data.</p>
+            <p class="text-xs text-slate-400 mt-1">Overlay Sertifikat (<b class="text-slate-300">GoCamp Gorontalo</b>). Fleksibel untuk Top/Juara &amp; peserta yang tidak hadir.</p>
         </div>
 
         <hr class="border-slate-800">
@@ -125,30 +101,59 @@
             </div>
         </div>
 
-        <!-- Dropdown Preset Kategori Nominasi + Input Custom Judul -->
+        <!-- Sumber Gambar (ImgBB Direct Link / Upload Lokal) -->
+        <details open class="bg-slate-800/50 border border-slate-700/70 rounded-lg p-3">
+            <summary class="text-xs font-semibold text-amber-300 cursor-pointer select-none">Sumber Gambar (ImgBB Direct URL / Upload)</summary>
+            <div class="flex flex-col gap-2.5 mt-3">
+                <div class="flex flex-col gap-1">
+                    <label for="inputLogoUrl" class="text-[11px] font-medium text-slate-300">Logo Direct URL (i.ibb.co.com/...)</label>
+                    <input type="url" id="inputLogoUrl" value="https://i.ibb.co.com/hFKP9Ttk/Stiker-GC-Vol-2.png"
+                        class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-md text-[11px] text-white focus:outline-none focus:border-amber-500">
+                    <input type="file" id="inputLogoFile" accept="image/*"
+                        class="text-[10px] text-slate-400 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-700 file:text-slate-200 hover:file:bg-slate-600">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label for="inputBgUrl" class="text-[11px] font-medium text-slate-300">Background Direct URL (i.ibb.co.com/...)</label>
+                    <input type="url" id="inputBgUrl" value="https://i.ibb.co.com/7JVBmbSb/Beige-White-Minimalist-Pattern-Page-Border-Document-A4-Landscape-1.png"
+                        class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-md text-[11px] text-white focus:outline-none focus:border-amber-500">
+                    <input type="file" id="inputBgFile" accept="image/*"
+                        class="text-[10px] text-slate-400 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-700 file:text-slate-200 hover:file:bg-slate-600">
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" id="btnApplyAssets"
+                        class="py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">Muat URL</button>
+                    <button type="button" id="btnResetAssets"
+                        class="py-1.5 rounded-md bg-slate-900 hover:bg-slate-700 border border-slate-700 text-[11px] text-slate-300">Reset ImgBB</button>
+                </div>
+            </div>
+        </details>
+
+        <!-- Preset Kategori + Custom Judul -->
         <div class="flex flex-col gap-2 bg-slate-800/50 border border-slate-700/70 p-3 rounded-lg">
             <div class="flex flex-col gap-1.5">
                 <label for="selectCategory" class="text-xs font-semibold text-slate-300">Preset Kategori Nominasi</label>
                 <select id="selectCategory"
                     class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500 transition">
-                    <option value="admin">1. Nominasi Admin</option>
-                    <option value="pemancing">2. Nominasi Top 10 Pemancing Terbanyak</option>
-                    <option value="konten">3. Nominasi Konten (#gocampvol2)</option>
-                    <option value="anomali">4. Nominasi Ava TerAnomali</option>
-                    <option value="donatur">5. Reward Donatur Map</option>
+                    <option value="admin">1. Admin</option>
+                    <option value="pemancing">2. Pemancing Terbanyak</option>
+                    <option value="konten">3. Konten (#gocampvol2)</option>
+                    <option value="anomali">4. Ava TerAnomali</option>
+                    <option value="donatur">5. Donatur Map</option>
                     <option value="custom">Kustom / Bebas</option>
                 </select>
             </div>
             <div class="flex flex-col gap-1">
-                <label for="inputCategoryTitle" class="text-[11px] font-semibold text-amber-300">Teks Kategori (Di Dalam Badge)</label>
-                <input type="text" id="inputCategoryTitle" value="NOMINASI ADMIN"
+                <label for="inputCategoryTitle" class="text-[11px] font-semibold text-amber-300">Nama Nominasi (Di Dalam Badge)</label>
+                <input type="text" id="inputCategoryTitle" value="ADMIN"
                     class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-md text-xs text-white focus:outline-none focus:border-amber-500 transition">
             </div>
         </div>
 
         <!-- Peringkat / Rank Label -->
         <div class="flex flex-col gap-1.5">
-            <label for="selectRank" class="text-xs font-semibold text-slate-300">Label Peringkat</label>
+            <label for="selectRank" class="text-xs font-semibold text-slate-300">Label Peringkat (Top / Juara)</label>
             <select id="selectRank"
                 class="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
                 <option value="TOP 1">TOP 1</option>
@@ -161,14 +166,20 @@
                 <option value="custom">Kustom (Ketik Sendiri)</option>
                 <option value="">Tanpa Label Peringkat</option>
             </select>
-            <input type="text" id="inputCustomRank" placeholder="Contoh: FAVORIT PLAYER"
+            <input type="text" id="inputCustomRank" placeholder="Contoh: TOP 10 / JUARA HARAPAN 1"
                 class="hidden w-full mt-1 px-3.5 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
         </div>
 
-        <!-- Nama Penerima / Username -->
+        <!-- Nama Penerima / Mode Tidak Hadir -->
         <div class="flex flex-col gap-1.5">
-            <label for="inputName" class="text-xs font-semibold text-slate-300">Nama Penerima / @UsernameRoblox</label>
-            <input type="text" id="inputName" value="@UsernameRoblox"
+            <div class="flex items-center justify-between gap-2">
+                <label for="inputName" class="text-xs font-semibold text-slate-300">Nama Penerima / @Username</label>
+                <button type="button" id="btnTemplateMode"
+                    class="text-[10px] px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-amber-300 font-semibold">
+                    Mode Tidak Hadir (Top/Juara)
+                </button>
+            </div>
+            <input type="text" id="inputName" value="" placeholder="Kosongkan = otomatis TOP 1 / JUARA 1"
                 class="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
         </div>
 
@@ -179,7 +190,7 @@
                 class="w-full px-3.5 py-2 bg-slate-800 border border-slate-700 rounded-lg text-xs text-white leading-relaxed focus:outline-none focus:border-amber-500 transition resize-none">Atas dedikasi dan kontribusi terbaik sebagai Admin favorit pilihan player GoCamp Gorontalo.</textarea>
         </div>
 
-        <!-- Toggle & Text Reward -->
+        <!-- Reward -->
         <div class="flex flex-col gap-2 bg-slate-800/60 border border-slate-700/80 p-3 rounded-lg">
             <div class="flex items-center justify-between">
                 <label for="toggleReward" class="text-xs font-semibold text-slate-200 cursor-pointer">Tampilkan Badge Reward</label>
@@ -195,7 +206,7 @@
         <!-- Tanggal & Nomor Sertifikat -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
             <div class="flex flex-col gap-1.5">
-                <label for="inputDate" class="text-xs font-semibold text-slate-300">Lokasi & Tanggal</label>
+                <label for="inputDate" class="text-xs font-semibold text-slate-300">Lokasi &amp; Tanggal</label>
                 <input type="text" id="inputDate" value="Gorontalo, 26 Desember 2026"
                     class="w-full px-3.5 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 transition">
             </div>
@@ -220,9 +231,9 @@
             </div>
         </div>
 
-        <!-- Pengaturan Teks Lanjutan (Header, Judul, Pengantar, Segel, Footer) -->
+        <!-- Custom Teks Lanjutan -->
         <details class="bg-slate-800/40 border border-slate-700/80 rounded-lg p-3">
-            <summary class="text-xs font-semibold text-amber-300 cursor-pointer select-none">Custom Teks Header, Judul & Segel</summary>
+            <summary class="text-xs font-semibold text-amber-300 cursor-pointer select-none">Custom Teks Header, Judul &amp; Segel</summary>
             <div class="flex flex-col gap-2.5 mt-3">
                 <div class="flex flex-col gap-1">
                     <label for="inputOrgName" class="text-[11px] font-medium text-slate-300">Nama Komunitas / Event</label>
@@ -278,26 +289,16 @@
         <div class="pt-3 mt-auto flex flex-col gap-2.5 border-t border-slate-800">
             <button type="button" id="btnPrint"
                 class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-                </svg>
                 Print / Cetak A4
             </button>
 
             <div class="grid grid-cols-2 gap-2.5">
                 <button type="button" id="btnDownloadPNG"
                     class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
                     Download PNG (HD)
                 </button>
-
                 <button type="button" id="btnDownloadPDF"
                     class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
                     Download PDF (A4)
                 </button>
             </div>
@@ -308,148 +309,182 @@
     <main class="no-print flex-1 flex flex-col items-center justify-center p-4 sm:p-6 lg:p-10 bg-[#0b0d12] overflow-auto">
         <div class="w-full max-w-[1120px] flex items-center justify-between mb-3 px-1">
             <span class="text-xs font-medium text-slate-400">Live Preview — A4 Landscape (297 × 210 mm)</span>
-            <span id="fontStatus" class="text-[11px] font-medium text-emerald-400">● Siap (3508 × 2480 px)</span>
+            <span id="fontStatus" class="text-[11px] font-medium text-emerald-400">● Memuat aset...</span>
         </div>
-        <!-- Canvas Resolusi Tinggi 300 DPI -->
         <canvas id="certCanvas" width="3508" height="2480"></canvas>
     </main>
 
-    <!-- Elemen Khusus Print (Diisi gambar DataURL dari Canvas tepat sebelum print) -->
     <div id="printOnlyContainer">
         <img id="printImage" alt="Sertifikat GoCamp Gorontalo A4 Landscape">
     </div>
 
     <script>
-        // Resolusi Internal Tetap A4 Landscape 300 DPI
         const W = 3508;
         const H = 2480;
         const CENTER_X = W / 2;
 
-        // Data Preset 5 Kategori Nominasi GoCamp Gorontalo
+        const DEFAULT_LOGO_URL = 'https://i.ibb.co.com/hFKP9Ttk/Stiker-GC-Vol-2.png';
+        const DEFAULT_BG_URL = 'https://i.ibb.co.com/7JVBmbSb/Beige-White-Minimalist-Pattern-Page-Border-Document-A4-Landscape-1.png';
+
+        // Nama nominasi saja (tanpa label TOP / JUARA di dalam teks kategori)
         const nominationData = {
             admin: {
-                title: 'NOMINASI ADMIN',
+                title: 'ADMIN',
                 desc: 'Atas dedikasi dan kontribusi terbaik sebagai Admin favorit pilihan player GoCamp Gorontalo.',
                 reward: 'Sertifikat Apresiasi + Robux + Uang Tunai (Opsional) + Icon Khusus (Top 1)',
                 certNo: 'NO. GCG-ADM-2026-012-026',
                 defaultRank: 'TOP 1'
             },
             pemancing: {
-                title: 'NOMINASI TOP 10 PEMANCING TERBANYAK',
+                title: 'PEMANCING TERBANYAK',
                 desc: 'Atas pencapaian luar biasa masuk dalam jajaran urutan papan leaderboard dengan perolehan ikan terbanyak di map GoCamp Gorontalo.',
                 reward: 'Sertifikat Apresiasi + Robux + Icon Pemancing | 4–10: Robux',
                 certNo: 'NO. GCG-FISH-2026-012-026',
                 defaultRank: 'TOP 1'
             },
             konten: {
-                title: 'NOMINASI KONTEN',
+                title: 'KONTEN (#GOCAMPVOL2)',
                 desc: 'Atas kreativitas dan karya video terbaik dengan hashtag #gocampvol2 yang terpilih melalui voting seluruh player GoCamp Gorontalo.',
                 reward: 'Icon Khusus Creator (hanya 3 icon dalam map)',
                 certNo: 'NO. GCG-CNT-2026-012-026',
                 defaultRank: 'TOP 1'
             },
             anomali: {
-                title: 'NOMINASI AVA TERANOMALI',
+                title: 'AVA TERANOMALI',
                 desc: 'Atas keunikan avatar dari 5 player pilihan internal pengurus yang terpilih melalui voting seluruh player GoCamp Gorontalo.',
                 reward: 'Robux',
                 certNo: 'NO. GCG-ANM-2026-012-026',
                 defaultRank: 'NOMINEE'
             },
             donatur: {
-                title: 'REWARD DONATUR MAP',
-                desc: 'Atas dukungan dan kontribusi luar biasa sebagai Top 3 Donatur pada papan leaderboard map GoCamp Gorontalo.',
+                title: 'DONATUR MAP',
+                desc: 'Atas dukungan dan kontribusi luar biasa sebagai Donatur pada papan leaderboard map GoCamp Gorontalo.',
                 reward: 'Sertifikat Apresiasi',
                 certNo: 'NO. GCG-DNR-2026-012-026',
                 defaultRank: 'TOP 1'
             }
         };
 
-        // Konfigurasi Palet Tema
         const themes = {
             silver: {
-                bgStart: '#1b1f27',
-                bgMid: '#101217',
-                bgEnd: '#090a0d',
-                glow: 'rgba(245, 158, 11, 0.10)',
-                accent: '#f8fafc',
-                accentSec: '#94a3b8',
-                title: '#ffffff',
-                body: '#cbd5e1',
-                muted: '#94a3b8',
-                borderOuter: 'rgba(226, 232, 240, 0.42)',
-                borderInner: 'rgba(226, 232, 240, 0.20)',
-                badgeBg: 'rgba(255, 255, 255, 0.055)',
-                badgeBorder: 'rgba(226, 232, 240, 0.45)',
-                rankBg: '#f59e0b',
-                rankText: '#0f172a',
-                rewardBorder: 'rgba(226, 232, 240, 0.35)',
-                rewardBg: 'rgba(255, 255, 255, 0.035)'
+                bgStart: '#1b1f27', bgMid: '#101217', bgEnd: '#090a0d',
+                glow: 'rgba(245, 158, 11, 0.10)', accent: '#f8fafc', accentSec: '#94a3b8',
+                title: '#ffffff', body: '#cbd5e1', muted: '#94a3b8',
+                borderOuter: 'rgba(226, 232, 240, 0.42)', borderInner: 'rgba(226, 232, 240, 0.20)',
+                badgeBg: 'rgba(255, 255, 255, 0.055)', badgeBorder: 'rgba(226, 232, 240, 0.45)',
+                rankBg: '#f59e0b', rankText: '#0f172a',
+                rewardBorder: 'rgba(226, 232, 240, 0.35)', rewardBg: 'rgba(255, 255, 255, 0.035)'
             },
             gold: {
-                bgStart: '#211b13',
-                bgMid: '#100e0b',
-                bgEnd: '#080705',
-                glow: 'rgba(217, 167, 64, 0.14)',
-                accent: '#f3d082',
-                accentSec: '#c99b3b',
-                title: '#fff8eb',
-                body: '#e6d8be',
-                muted: '#b5a07a',
-                borderOuter: 'rgba(243, 208, 130, 0.50)',
-                borderInner: 'rgba(201, 155, 59, 0.26)',
-                badgeBg: 'rgba(201, 155, 59, 0.09)',
-                badgeBorder: 'rgba(243, 208, 130, 0.55)',
-                rankBg: '#f3d082',
-                rankText: '#14110b',
-                rewardBorder: 'rgba(243, 208, 130, 0.42)',
-                rewardBg: 'rgba(201, 155, 59, 0.06)'
+                bgStart: '#211b13', bgMid: '#100e0b', bgEnd: '#080705',
+                glow: 'rgba(217, 167, 64, 0.14)', accent: '#f3d082', accentSec: '#c99b3b',
+                title: '#fff8eb', body: '#e6d8be', muted: '#b5a07a',
+                borderOuter: 'rgba(243, 208, 130, 0.50)', borderInner: 'rgba(201, 155, 59, 0.26)',
+                badgeBg: 'rgba(201, 155, 59, 0.09)', badgeBorder: 'rgba(243, 208, 130, 0.55)',
+                rankBg: '#f3d082', rankText: '#14110b',
+                rewardBorder: 'rgba(243, 208, 130, 0.42)', rewardBg: 'rgba(201, 155, 59, 0.06)'
             }
         };
 
         let currentTheme = 'silver';
-
-        // Referensi DOM
         const canvas = document.getElementById('certCanvas');
         const ctx = canvas.getContext('2d');
-        
-        // Muat gambar background lokal (mis. bg-gocamp.jpg di folder yang sama)
+        const statusEl = document.getElementById('fontStatus');
+
         const customBgImg = new Image();
-        customBgImg.crossOrigin = 'anonymous';
         let customBgReady = false;
+        let customBgTainted = false;
 
-        customBgImg.onload = () => {
-            customBgReady = true;
-            renderCertificate();
-        };
-        customBgImg.onerror = () => {
-            customBgReady = false;
-            renderCertificate();
-        };
-        customBgImg.src = './gocampbackground.png'; // Ganti dengan path gambar background lokal Anda
-
-
-        // Muat logo lokal gocamplogo.png (jaga rasio agar tidak gepeng)
         const customLogoImg = new Image();
-        customLogoImg.crossOrigin = 'anonymous';
         let customLogoReady = false;
+        let customLogoTainted = false;
 
-        customLogoImg.onload = () => {
-            customLogoReady = true;
-            renderCertificate();
-        };
-        customLogoImg.onerror = () => {
-            customLogoReady = false;
-            renderCertificate();
-        };
-        customLogoImg.src = './gocamplogo.png';
+        function updateAssetStatus() {
+            const missing = [];
+            if (!customLogoReady) missing.push('logo');
+            if (!customBgReady) missing.push('background');
+            const tainted = (customLogoTainted || customBgTainted);
+
+            if (missing.length === 0 && !tainted) {
+                statusEl.textContent = '● Siap • Aset termuat & aman ekspor PNG/PDF/Print';
+                statusEl.className = 'text-[11px] font-medium text-emerald-400';
+            } else if (missing.length === 0 && tainted) {
+                statusEl.textContent = '▲ Preview OK, tapi CORS memblokir ekspor (upload file jika perlu)';
+                statusEl.className = 'text-[11px] font-medium text-amber-400';
+            } else {
+                statusEl.textContent = `▲ Fallback aktif (${missing.join(' & ')} gagal dimuat)`;
+                statusEl.className = 'text-[11px] font-medium text-amber-400';
+            }
+        }
+
+        async function loadImageSmart(img, setState, src) {
+            const cleanSrc = (src || '').trim();
+            if (!cleanSrc) return;
+
+            setState(false, false);
+
+            if (cleanSrc.startsWith('data:') || cleanSrc.startsWith('blob:')) {
+                img.removeAttribute('crossOrigin');
+                img.onload = () => { setState(true, false); updateAssetStatus(); renderCertificate(); };
+                img.onerror = () => { setState(false, false); updateAssetStatus(); renderCertificate(); };
+                img.src = cleanSrc;
+                return;
+            }
+
+            try {
+                const res = await fetch(cleanSrc, { mode: 'cors' });
+                if (res.ok) {
+                    const blob = await res.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    img.removeAttribute('crossOrigin');
+                    img.onload = () => {
+                        URL.revokeObjectURL(blobUrl);
+                        setState(true, false);
+                        updateAssetStatus();
+                        renderCertificate();
+                    };
+                    img.onerror = () => {
+                        URL.revokeObjectURL(blobUrl);
+                        setState(false, false);
+                        updateAssetStatus();
+                        renderCertificate();
+                    };
+                    img.src = blobUrl;
+                    return;
+                }
+            } catch (_) {}
+
+            img.crossOrigin = 'anonymous';
+            img.onload = () => { setState(true, false); updateAssetStatus(); renderCertificate(); };
+            img.onerror = () => {
+                img.removeAttribute('crossOrigin');
+                img.onload = () => { setState(true, true); updateAssetStatus(); renderCertificate(); };
+                img.onerror = () => { setState(false, false); updateAssetStatus(); renderCertificate(); };
+                img.src = cleanSrc;
+            };
+            img.src = cleanSrc;
+        }
+
+        function loadDefaultAssets() {
+            loadImageSmart(customLogoImg, (r, t) => { customLogoReady = r; customLogoTainted = t; }, DEFAULT_LOGO_URL);
+            loadImageSmart(customBgImg, (r, t) => { customBgReady = r; customBgTainted = t; }, DEFAULT_BG_URL);
+        }
 
         const btnThemeSilver = document.getElementById('btnThemeSilver');
         const btnThemeGold = document.getElementById('btnThemeGold');
+        const inputLogoUrl = document.getElementById('inputLogoUrl');
+        const inputBgUrl = document.getElementById('inputBgUrl');
+        const inputLogoFile = document.getElementById('inputLogoFile');
+        const inputBgFile = document.getElementById('inputBgFile');
+        const btnApplyAssets = document.getElementById('btnApplyAssets');
+        const btnResetAssets = document.getElementById('btnResetAssets');
+
         const selectCategory = document.getElementById('selectCategory');
         const inputCategoryTitle = document.getElementById('inputCategoryTitle');
         const selectRank = document.getElementById('selectRank');
         const inputCustomRank = document.getElementById('inputCustomRank');
         const inputName = document.getElementById('inputName');
+        const btnTemplateMode = document.getElementById('btnTemplateMode');
         const inputDesc = document.getElementById('inputDesc');
         const toggleReward = document.getElementById('toggleReward');
         const inputRewardPrefix = document.getElementById('inputRewardPrefix');
@@ -459,7 +494,6 @@
         const inputSignerName = document.getElementById('inputSignerName');
         const inputSignerRole = document.getElementById('inputSignerRole');
 
-        // Input Custom Teks Lanjutan
         const inputOrgName = document.getElementById('inputOrgName');
         const inputSubEvent = document.getElementById('inputSubEvent');
         const inputMainTitle = document.getElementById('inputMainTitle');
@@ -470,7 +504,6 @@
         const inputSealBot = document.getElementById('inputSealBot');
         const inputFooterTag = document.getElementById('inputFooterTag');
 
-        // Helper: Rounded Rectangle Path
         function roundRectPath(c, x, y, w, h, r) {
             const radius = Math.min(r, w / 2, h / 2);
             c.beginPath();
@@ -482,7 +515,6 @@
             c.closePath();
         }
 
-        // Helper: Garis Pembatas Horizontal Bergradasi Simetris
         function drawDivider(y, halfWidth, colorHex, lineWidth = 3) {
             const grad = ctx.createLinearGradient(CENTER_X - halfWidth, y, CENTER_X + halfWidth, y);
             grad.addColorStop(0, 'rgba(255,255,255,0)');
@@ -498,7 +530,6 @@
             ctx.restore();
         }
 
-        // Helper: Teks dengan Letter Spacing Presisi & Rata Tengah Matematis
         function drawTrackedText(text, x, y, spacing) {
             const chars = Array.from(text);
             const widths = chars.map(ch => ctx.measureText(ch).width);
@@ -514,7 +545,6 @@
             return totalW;
         }
 
-        // Helper: Mengukur lebar teks dengan letter spacing
         function measureTrackedText(text, spacing) {
             const chars = Array.from(text);
             if (chars.length === 0) return 0;
@@ -522,12 +552,10 @@
             return sumW + spacing * (chars.length - 1);
         }
 
-        // Helper: Wrap Text Multi-Baris Rata Tengah
         function drawWrappedText(text, x, y, maxWidth, lineHeight) {
             const words = text.trim().split(/\s+/);
             const lines = [];
             let currentLine = '';
-
             for (let i = 0; i < words.length; i++) {
                 const testLine = currentLine ? currentLine + ' ' + words[i] : words[i];
                 if (ctx.measureText(testLine).width > maxWidth && currentLine) {
@@ -538,39 +566,27 @@
                 }
             }
             if (currentLine) lines.push(currentLine);
-
-            lines.forEach((line, idx) => {
-                ctx.fillText(line, x, y + idx * lineHeight);
-            });
+            lines.forEach((line, idx) => ctx.fillText(line, x, y + idx * lineHeight));
             return lines.length;
         }
 
-        // Helper: Menggambar Logo Custom (gocamplogo.png) dengan crop lingkaran proporsional
         function drawCustomLogo(cx, cy, radius, t) {
             if (!customLogoReady || !customLogoImg.naturalWidth) {
                 drawCampLogo(cx, cy, radius, t);
                 return;
             }
-
             const diameter = radius * 2;
-            const natW = customLogoImg.naturalWidth;
-            const natH = customLogoImg.naturalHeight;
-
-            // Crop tengah proporsional (cover) ke dalam lingkaran berdiameter 224 px
-            const scale = Math.max(diameter / natW, diameter / natH);
-            const drawW = natW * scale;
-            const drawH = natH * scale;
-            const drawX = cx - drawW / 2;
-            const drawY = cy - drawH / 2;
+            const scale = Math.max(diameter / customLogoImg.naturalWidth, diameter / customLogoImg.naturalHeight);
+            const drawW = customLogoImg.naturalWidth * scale;
+            const drawH = customLogoImg.naturalHeight * scale;
 
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.clip();
-            ctx.drawImage(customLogoImg, drawX, drawY, drawW, drawH);
+            ctx.drawImage(customLogoImg, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
             ctx.restore();
 
-            // Ring tipis mengikuti warna tema aktif
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -580,182 +596,69 @@
             ctx.restore();
         }
 
-        // Fallback: Menggambar Logo Api Unggun & Pohon Kelapa bawaan jika gocamplogo.png gagal dimuat
         function drawCampLogo(cx, cy, radius, t) {
             ctx.save();
             ctx.translate(cx, cy);
-
-            ctx.beginPath();
-            ctx.arc(0, 0, radius, 0, Math.PI * 2);
-            ctx.strokeStyle = t.accent;
-            ctx.lineWidth = 4.5;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(0, 0, radius - 14, 0, Math.PI * 2);
-            ctx.setLineDash([8, 6]);
-            ctx.strokeStyle = t.accentSec;
-            ctx.lineWidth = 2;
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.fillStyle = t.accent;
-            ctx.beginPath(); ctx.arc(0, -radius + 32, 4.5, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = t.accentSec;
-            ctx.beginPath(); ctx.arc(-42, -radius + 46, 3, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(42, -radius + 46, 3, 0, Math.PI * 2); ctx.fill();
-
-            ctx.strokeStyle = t.accent;
-            ctx.lineWidth = 4.5;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(-54, 44);
-            ctx.quadraticCurveTo(-50, 8, -58, -24);
-            ctx.stroke();
-
-            ctx.lineWidth = 3.5;
-            const leftFronds = [
-                [-78, -32, -88, -14],
-                [-72, -44, -86, -42],
-                [-54, -44, -36, -40],
-                [-40, -30, -28, -16]
-            ];
-            leftFronds.forEach(([cx1, cy1, ex, ey]) => {
-                ctx.beginPath();
-                ctx.moveTo(-58, -24);
-                ctx.quadraticCurveTo(cx1, cy1, ex, ey);
-                ctx.stroke();
-            });
-
-            ctx.lineWidth = 4.5;
-            ctx.beginPath();
-            ctx.moveTo(54, 44);
-            ctx.quadraticCurveTo(50, 8, 58, -24);
-            ctx.stroke();
-
-            ctx.lineWidth = 3.5;
-            const rightFronds = [
-                [78, -32, 88, -14],
-                [72, -44, 86, -42],
-                [54, -44, 36, -40],
-                [40, -30, 28, -16]
-            ];
-            rightFronds.forEach(([cx1, cy1, ex, ey]) => {
-                ctx.beginPath();
-                ctx.moveTo(58, -24);
-                ctx.quadraticCurveTo(cx1, cy1, ex, ey);
-                ctx.stroke();
-            });
+            ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2);
+            ctx.strokeStyle = t.accent; ctx.lineWidth = 4.5; ctx.stroke();
 
             const fireGrad = ctx.createLinearGradient(0, -40, 0, 32);
-            fireGrad.addColorStop(0, '#fbbf24');
-            fireGrad.addColorStop(0.65, '#f59e0b');
-            fireGrad.addColorStop(1, '#ea580c');
-
-            ctx.fillStyle = fireGrad;
-            ctx.strokeStyle = t.accent;
-            ctx.lineWidth = 2.5;
+            fireGrad.addColorStop(0, '#fbbf24'); fireGrad.addColorStop(0.65, '#f59e0b'); fireGrad.addColorStop(1, '#ea580c');
+            ctx.fillStyle = fireGrad; ctx.strokeStyle = t.accent; ctx.lineWidth = 2.5;
             ctx.beginPath();
-            ctx.moveTo(0, -40);
-            ctx.bezierCurveTo(-28, -6, -28, 30, 0, 30);
-            ctx.bezierCurveTo(28, 30, 28, -6, 0, -40);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#fef3c7';
-            ctx.beginPath();
-            ctx.moveTo(0, -10);
-            ctx.bezierCurveTo(-13, 8, -13, 24, 0, 24);
-            ctx.bezierCurveTo(13, 24, 13, 8, 0, -10);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.strokeStyle = t.accent;
-            ctx.lineWidth = 6.5;
-            ctx.beginPath();
-            ctx.moveTo(-34, 48); ctx.lineTo(34, 30);
-            ctx.moveTo(-34, 30); ctx.lineTo(34, 48);
-            ctx.stroke();
-
+            ctx.moveTo(0, -40); ctx.bezierCurveTo(-28, -6, -28, 30, 0, 30);
+            ctx.bezierCurveTo(28, 30, 28, -6, 0, -40); ctx.closePath();
+            ctx.fill(); ctx.stroke();
             ctx.restore();
         }
 
-        // Helper: Menggambar Segel Resmi di Tengah Footer (teks custom)
         function drawOfficialSeal(cx, cy, t, topText, midText, botText) {
             ctx.save();
             ctx.translate(cx, cy);
-
-            // Pita bawah segel
-            ctx.fillStyle = t.badgeBg;
-            ctx.strokeStyle = t.accent;
-            ctx.lineWidth = 2;
+            ctx.fillStyle = t.badgeBg; ctx.strokeStyle = t.accent; ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.moveTo(-36, 72);
-            ctx.lineTo(-20, 160);
-            ctx.lineTo(0, 130);
-            ctx.lineTo(20, 160);
-            ctx.lineTo(36, 72);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
+            ctx.moveTo(-36, 72); ctx.lineTo(-20, 160); ctx.lineTo(0, 130); ctx.lineTo(20, 160); ctx.lineTo(36, 72);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
 
-            // Lingkaran luar putus-putus
-            ctx.beginPath();
-            ctx.arc(0, 0, 105, 0, Math.PI * 2);
-            ctx.setLineDash([10, 8]);
-            ctx.strokeStyle = t.accent;
-            ctx.lineWidth = 3.5;
-            ctx.stroke();
-            ctx.setLineDash([]);
+            ctx.beginPath(); ctx.arc(0, 0, 105, 0, Math.PI * 2);
+            ctx.setLineDash([10, 8]); ctx.strokeStyle = t.accent; ctx.lineWidth = 3.5; ctx.stroke(); ctx.setLineDash([]);
 
-            // Lingkaran utama segel
-            ctx.beginPath();
-            ctx.arc(0, 0, 90, 0, Math.PI * 2);
-            ctx.fillStyle = t.bgMid;
-            ctx.fill();
-            ctx.strokeStyle = t.accentSec;
-            ctx.lineWidth = 4;
-            ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 0, 90, 0, Math.PI * 2);
+            ctx.fillStyle = t.bgMid; ctx.fill(); ctx.strokeStyle = t.accentSec; ctx.lineWidth = 4; ctx.stroke();
 
-
-            // Teks dalam segel
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-
-            ctx.font = '900 25px "Cinzel", serif';
-            ctx.fillStyle = t.accent;
-            drawTrackedText(topText, 0, -24, 3);
-
-            ctx.font = '700 18px "Cinzel", serif';
-            ctx.fillStyle = t.title;
-            drawTrackedText(midText, 0, 3, 2);
-
-            ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
-            ctx.fillStyle = t.accentSec;
-            drawTrackedText(botText, 0, 29, 3);
-
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = '900 25px "Cinzel", serif'; ctx.fillStyle = t.accent; drawTrackedText(topText, 0, -24, 3);
+            ctx.font = '700 18px "Cinzel", serif'; ctx.fillStyle = t.title; drawTrackedText(midText, 0, 3, 2);
+            ctx.font = '700 16px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.accentSec; drawTrackedText(botText, 0, 29, 3);
             ctx.restore();
         }
 
-        // Fungsi Utama Render Sertifikat ke HTML5 Canvas (3508 x 2480 px)
+        function getActiveRank() {
+            if (selectRank.value === 'custom') return (inputCustomRank.value || '').trim().toUpperCase();
+            return selectRank.value;
+        }
+
+        function stripRankPrefix(title) {
+            return (title || '')
+                .replace(/^(NOMINASI\s+)?(TOP\s*\d+|JUARA\s*\d+|JUARA\s+HARAPAN\s*\d+|NOMINEE)\s*[-:–—]?\s*/i, '')
+                .trim();
+        }
+
         function renderCertificate() {
             const t = themes[currentTheme] || themes.silver;
 
-            // Ambil semua nilai input custom
             const orgName = inputOrgName.value.trim();
             const subEvent = inputSubEvent.value.trim();
             const mainTitle = inputMainTitle.value.trim();
             const introText = inputIntroText.value.trim();
             const categoryLabel = inputCategoryLabel.value.trim();
-            const categoryTitle = inputCategoryTitle.value.trim();
+            const categoryTitle = stripRankPrefix(inputCategoryTitle.value.trim());
+            const rankText = getActiveRank();
 
-            let rankText = selectRank.value;
-            if (rankText === 'custom') {
-                rankText = (inputCustomRank.value || '').trim().toUpperCase();
-            }
+            // Jika nama dikosongkan (mode tidak hadir), default ke TOP 1 / JUARA 1 (sesuai rank aktif)
+            const rawName = inputName.value.trim();
+            const recipientName = rawName || (rankText || 'TOP 1');
 
-            const recipientName = inputName.value.trim();
             const descText = inputDesc.value.trim();
             const showReward = toggleReward.checked;
             const rewardPrefixRaw = inputRewardPrefix.value.trim();
@@ -769,44 +672,21 @@
             const sealBot = inputSealBot.value.trim();
             const footerTag = inputFooterTag.value.trim();
 
-            // 1. LATAR BELAKANG (Gradasi dasar + opsional gambar background cover + overlay kontras)
+            // 1. LATAR BELAKANG
             const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-            bgGrad.addColorStop(0, t.bgStart);
-            bgGrad.addColorStop(0.5, t.bgMid);
-            bgGrad.addColorStop(1, t.bgEnd);
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, W, H);
+            bgGrad.addColorStop(0, t.bgStart); bgGrad.addColorStop(0.5, t.bgMid); bgGrad.addColorStop(1, t.bgEnd);
+            ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
 
             if (customBgReady && customBgImg.naturalWidth) {
-                const natW = customBgImg.naturalWidth;
-                const natH = customBgImg.naturalHeight;
-                const scale = Math.max(W / natW, H / natH);
-                const drawW = natW * scale;
-                const drawH = natH * scale;
-                const drawX = (W - drawW) / 2;
-                const drawY = (H - drawH) / 2;
+                const scale = Math.max(W / customBgImg.naturalWidth, H / customBgImg.naturalHeight);
+                const drawW = customBgImg.naturalWidth * scale;
+                const drawH = customBgImg.naturalHeight * scale;
 
                 ctx.save();
-                ctx.globalAlpha = 0.35; // atur transparansi foto (0.15 - 0.45 agar teks tetap jelas)
-                ctx.drawImage(customBgImg, drawX, drawY, drawW, drawH);
+                ctx.globalAlpha = 0.40;
+                ctx.drawImage(customBgImg, (W - drawW) / 2, (H - drawH) / 2, drawW, drawH);
                 ctx.restore();
 
-                // Lapisan gelap agar teks emas/putih dan bingkai tidak tenggelam
-                            if (customBgReady && customBgImg.naturalWidth) {
-                const natW = customBgImg.naturalWidth;
-                const natH = customBgImg.naturalHeight;
-                const scale = Math.max(W / natW, H / natH);
-                const drawW = natW * scale;
-                const drawH = natH * scale;
-                const drawX = (W - drawW) / 2;
-                const drawY = (H - drawH) / 2;
-
-                ctx.save();
-                ctx.globalAlpha = 0.40; // transparansi gambar PNG (0.20 - 0.60)
-                ctx.drawImage(customBgImg, drawX, drawY, drawW, drawH);
-                ctx.restore();
-
-                // Gradient overlay di atas PNG agar teks tetap kontras & warna lebih hidup
                 const overlayGrad = ctx.createLinearGradient(0, 0, W, H);
                 if (currentTheme === 'gold') {
                     overlayGrad.addColorStop(0, 'rgba(33, 27, 19, 0.72)');
@@ -817,125 +697,79 @@
                     overlayGrad.addColorStop(0.5, 'rgba(16, 18, 23, 0.48)');
                     overlayGrad.addColorStop(1, 'rgba(9, 10, 13, 0.78)');
                 }
-                ctx.fillStyle = overlayGrad;
-                ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = overlayGrad; ctx.fillRect(0, 0, W, H);
 
                 const vignette = ctx.createRadialGradient(CENTER_X, H / 2, 400, CENTER_X, H / 2, 2000);
-                vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
-                vignette.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
-                ctx.fillStyle = vignette;
-                ctx.fillRect(0, 0, W, H);
-
+                vignette.addColorStop(0, 'rgba(0,0,0,0)'); vignette.addColorStop(1, 'rgba(0,0,0,0.55)');
+                ctx.fillStyle = vignette; ctx.fillRect(0, 0, W, H);
             }
 
-            }
-
-            // 2. BINGKAI GANDA & ORNAMEN SUDUT BENTUK-L
-            const padOuter = 96;
-            const padInner = 126;
-
-            ctx.strokeStyle = t.borderOuter;
-            ctx.lineWidth = 4;
+            // 2. BINGKAI GANDA & SUDUT
+            const padOuter = 96, padInner = 126, cornerLen = 88;
+            ctx.strokeStyle = t.borderOuter; ctx.lineWidth = 4;
             ctx.strokeRect(padOuter, padOuter, W - padOuter * 2, H - padOuter * 2);
-
-            ctx.strokeStyle = t.borderInner;
-            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = t.borderInner; ctx.lineWidth = 2.5;
             ctx.strokeRect(padInner, padInner, W - padInner * 2, H - padInner * 2);
 
-            const cornerLen = 88;
-            ctx.strokeStyle = t.accent;
-            ctx.lineWidth = 8;
-            ctx.lineCap = 'square';
-            const corners = [
+            ctx.strokeStyle = t.accent; ctx.lineWidth = 8; ctx.lineCap = 'square';
+            [
                 [padOuter - 4, padOuter - 4 + cornerLen, padOuter - 4, padOuter - 4, padOuter - 4 + cornerLen, padOuter - 4],
                 [W - padOuter + 4 - cornerLen, padOuter - 4, W - padOuter + 4, padOuter - 4, W - padOuter + 4, padOuter - 4 + cornerLen],
                 [padOuter - 4, H - padOuter + 4 - cornerLen, padOuter - 4, H - padOuter + 4, padOuter - 4 + cornerLen, H - padOuter + 4],
                 [W - padOuter + 4 - cornerLen, H - padOuter + 4, W - padOuter + 4, H - padOuter + 4, W - padOuter + 4, H - padOuter + 4 - cornerLen]
-            ];
-            corners.forEach(([x1, y1, x2, y2, x3, y3]) => {
-                ctx.beginPath();
-                ctx.moveTo(x1, y1);
-                ctx.lineTo(x2, y2);
-                ctx.lineTo(x3, y3);
-                ctx.stroke();
+            ].forEach(([x1, y1, x2, y2, x3, y3]) => {
+                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.stroke();
             });
 
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
-            // 3. HEADER: LOGO, NAMA KOMUNITAS, SUB-EVENT
+            // 3. HEADER
             drawCustomLogo(CENTER_X, 305, 112, t);
+            ctx.font = '700 58px "Cinzel", serif'; ctx.fillStyle = t.accent; drawTrackedText(orgName, CENTER_X, 495, 14);
+            ctx.font = '600 32px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.accentSec; drawTrackedText(subEvent, CENTER_X, 560, 10);
 
-            ctx.font = '700 58px "Cinzel", serif';
-            ctx.fillStyle = t.accent;
-            drawTrackedText(orgName, CENTER_X, 495, 14);
-
-            ctx.font = '600 32px "Plus Jakarta Sans", sans-serif';
-            ctx.fillStyle = t.accentSec;
-            drawTrackedText(subEvent, CENTER_X, 560, 10);
-
-            // 4. JUDUL UTAMA (skala otomatis jika terlalu panjang)
+            // 4. JUDUL UTAMA
             let mainTitleSize = 132;
             const mainTitleSpacing = 12;
             ctx.font = `700 ${mainTitleSize}px "Cinzel", serif`;
-            const maxTitleWidth = W - 460;
-            while (measureTrackedText(mainTitle, mainTitleSpacing) > maxTitleWidth && mainTitleSize > 72) {
+            while (measureTrackedText(mainTitle, mainTitleSpacing) > W - 460 && mainTitleSize > 72) {
                 mainTitleSize -= 4;
                 ctx.font = `700 ${mainTitleSize}px "Cinzel", serif`;
             }
-            ctx.fillStyle = t.title;
-            drawTrackedText(mainTitle, CENTER_X, 745, mainTitleSpacing);
-
+            ctx.fillStyle = t.title; drawTrackedText(mainTitle, CENTER_X, 745, mainTitleSpacing);
             drawDivider(855, 420, t.accentSec, 3.5);
 
             // 5. PENGANTAR & NAMA PENERIMA
-            ctx.font = 'italic 500 54px "Playfair Display", serif';
-            ctx.fillStyle = t.body;
+            ctx.font = 'italic 500 54px "Playfair Display", serif'; ctx.fillStyle = t.body;
             ctx.fillText(introText, CENTER_X, 965);
 
             let nameFontSize = 152;
             ctx.font = `700 ${nameFontSize}px "Playfair Display", serif`;
-            const maxNameWidth = W - 640;
-            while (ctx.measureText(recipientName).width > maxNameWidth && nameFontSize > 72) {
+            while (ctx.measureText(recipientName).width > W - 640 && nameFontSize > 72) {
                 nameFontSize -= 4;
                 ctx.font = `700 ${nameFontSize}px "Playfair Display", serif`;
             }
-            ctx.fillStyle = t.accent;
-            ctx.fillText(recipientName, CENTER_X, 1125);
-
+            ctx.fillStyle = t.accent; ctx.fillText(recipientName, CENTER_X, 1125);
             drawDivider(1255, 620, t.accentSec, 3.5);
 
-            // 6. LABEL KATEGORI & BADGE NOMINASI (SIMETRIS MATEMATIS)
-            ctx.font = '600 34px "Plus Jakarta Sans", sans-serif';
-            ctx.fillStyle = t.muted;
+            // 6. BADGE NOMINASI
+            ctx.font = '600 34px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.muted;
             drawTrackedText(categoryLabel, CENTER_X, 1365, 8);
 
-            const pillY = 1485;
-            const pillH = 128;
-            const catSpacing = 5;
-            const rankSpacing = 3;
+            const pillY = 1485, pillH = 128, catSpacing = 5, rankSpacing = 3;
             let catFontSize = 48;
             const rankFont = '800 38px "Cinzel", serif';
+            const rankBoxH = 74, rankPadX = 34, gapRankCat = categoryTitle ? 34 : 0, outerPadX = rankText ? 34 : 64;
 
             let rankBoxW = 0;
-            const rankBoxH = 74;
-            const rankPadX = 34;
-            const gapRankCat = categoryTitle ? 34 : 0;
-            const outerPadX = rankText ? 34 : 64;
-
             if (rankText) {
                 ctx.font = rankFont;
                 rankBoxW = measureTrackedText(rankText, rankSpacing) + rankPadX * 2;
             }
 
-            // Skala otomatis jika teks kategori sangat panjang
             ctx.font = `700 ${catFontSize}px "Cinzel", serif`;
             let catW = measureTrackedText(categoryTitle, catSpacing);
-            const maxPillW = W - 480;
-            while (
-                (rankText ? rankBoxW + gapRankCat + catW : catW) + outerPadX * 2 + (rankText ? 28 : 0) > maxPillW &&
-                catFontSize > 28
-            ) {
+            while ((rankText ? rankBoxW + gapRankCat + catW : catW) + outerPadX * 2 + (rankText ? 28 : 0) > W - 480 && catFontSize > 28) {
                 catFontSize -= 2;
                 ctx.font = `700 ${catFontSize}px "Cinzel", serif`;
                 catW = measureTrackedText(categoryTitle, catSpacing);
@@ -944,56 +778,38 @@
             const catFont = `700 ${catFontSize}px "Cinzel", serif`;
             const innerContentW = rankText ? (rankBoxW + gapRankCat + catW) : catW;
             const outerPillW = Math.max(innerContentW + outerPadX * 2 + (rankText ? 28 : 0), 260);
-            const outerPillX = CENTER_X - outerPillW / 2;
-            const outerPillY = pillY - pillH / 2;
 
             if (rankText || categoryTitle) {
                 ctx.save();
-                roundRectPath(ctx, outerPillX, outerPillY, outerPillW, pillH, pillH / 2);
-                ctx.fillStyle = t.badgeBg;
-                ctx.fill();
-                ctx.strokeStyle = t.badgeBorder;
-                ctx.lineWidth = 3.5;
-                ctx.stroke();
+                roundRectPath(ctx, CENTER_X - outerPillW / 2, pillY - pillH / 2, outerPillW, pillH, pillH / 2);
+                ctx.fillStyle = t.badgeBg; ctx.fill(); ctx.strokeStyle = t.badgeBorder; ctx.lineWidth = 3.5; ctx.stroke();
                 ctx.restore();
 
                 const contentStartX = CENTER_X - innerContentW / 2;
                 if (rankText) {
-                    const rankX = contentStartX;
-                    const rankY = pillY - rankBoxH / 2;
                     ctx.save();
-                    roundRectPath(ctx, rankX, rankY, rankBoxW, rankBoxH, 16);
-                    ctx.fillStyle = t.rankBg;
-                    ctx.fill();
+                    roundRectPath(ctx, contentStartX, pillY - rankBoxH / 2, rankBoxW, rankBoxH, 16);
+                    ctx.fillStyle = t.rankBg; ctx.fill();
                     ctx.restore();
 
-                    ctx.font = rankFont;
-                    ctx.fillStyle = t.rankText;
-                    ctx.textBaseline = 'middle';
-                    drawTrackedText(rankText, rankX + rankBoxW / 2, pillY + 2, rankSpacing);
+                    ctx.font = rankFont; ctx.fillStyle = t.rankText;
+                    drawTrackedText(rankText, contentStartX + rankBoxW / 2, pillY + 2, rankSpacing);
 
                     if (categoryTitle) {
-                        ctx.font = catFont;
-                        ctx.fillStyle = t.title;
-                        ctx.textBaseline = 'middle';
-                        drawTrackedText(categoryTitle, rankX + rankBoxW + gapRankCat + catW / 2, pillY + 2, catSpacing);
+                        ctx.font = catFont; ctx.fillStyle = t.title;
+                        drawTrackedText(categoryTitle, contentStartX + rankBoxW + gapRankCat + catW / 2, pillY + 2, catSpacing);
                     }
                 } else {
-                    ctx.font = catFont;
-                    ctx.fillStyle = t.title;
-                    ctx.textBaseline = 'middle';
+                    ctx.font = catFont; ctx.fillStyle = t.title;
                     drawTrackedText(categoryTitle, CENTER_X, pillY + 2, catSpacing);
                 }
             }
 
-            // 7. DESKRIPSI (WRAP TEKS RATA TENGAH)
-            ctx.font = '400 38px "Plus Jakarta Sans", sans-serif';
-            ctx.fillStyle = t.body;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
+            // 7. DESKRIPSI
+            ctx.font = '400 38px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.body;
             const descLines = descText ? drawWrappedText(descText, CENTER_X, 1645, 2150, 56) : 0;
 
-            // 8. BADGE REWARD OPSIONAL
+            // 8. REWARD
             if (showReward && rewardText) {
                 const rewardY = 1645 + (descLines * 56) + 52;
                 const prefixStr = rewardPrefixRaw ? `${rewardPrefixRaw}  ` : '';
@@ -1002,95 +818,49 @@
                 ctx.font = '500 30px "Plus Jakarta Sans", sans-serif';
                 const rewardBodyW = ctx.measureText(rewardText).width;
                 const maxRewardW = W - 480;
-
                 const totalRewardW = Math.min(prefixW + rewardBodyW + 84, maxRewardW);
-                const rewardH = 74;
-                const rx = CENTER_X - totalRewardW / 2;
-                const ry = rewardY - rewardH / 2;
 
                 ctx.save();
-                roundRectPath(ctx, rx, ry, totalRewardW, rewardH, rewardH / 2);
-                ctx.fillStyle = t.rewardBg;
-                ctx.fill();
-                ctx.setLineDash([10, 8]);
-                ctx.strokeStyle = t.rewardBorder;
-                ctx.lineWidth = 2.5;
-                ctx.stroke();
-                ctx.setLineDash([]);
+                roundRectPath(ctx, CENTER_X - totalRewardW / 2, rewardY - 37, totalRewardW, 74, 37);
+                ctx.fillStyle = t.rewardBg; ctx.fill();
+                ctx.setLineDash([10, 8]); ctx.strokeStyle = t.rewardBorder; ctx.lineWidth = 2.5; ctx.stroke(); ctx.setLineDash([]);
                 ctx.restore();
 
-                const contentW = prefixW + rewardBodyW;
-                const textStartX = CENTER_X - contentW / 2;
+                const textStartX = CENTER_X - (prefixW + rewardBodyW) / 2;
                 ctx.textAlign = 'left';
-                ctx.textBaseline = 'middle';
-
                 if (prefixStr) {
-                    ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
-                    ctx.fillStyle = t.accent;
+                    ctx.font = '700 30px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.accent;
                     ctx.fillText(prefixStr, textStartX, rewardY + 1);
                 }
-
-                ctx.font = '500 30px "Plus Jakarta Sans", sans-serif';
-                ctx.fillStyle = t.body;
+                ctx.font = '500 30px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.body;
                 ctx.fillText(rewardText, textStartX + prefixW, rewardY + 1, maxRewardW - prefixW - 80);
-
                 ctx.textAlign = 'center';
             }
 
-            // 9. FOOTER 3 KOLOM SEIMBANG
-            const footerBaselineY = 2125;
-            const leftColX = 285;
-            const rightColX = W - 285;
-
-            // KOLOM KIRI: Tanggal & Nomor Sertifikat
+            // 9. FOOTER
+            const footerBaselineY = 2125, leftColX = 285, rightColX = W - 285;
             ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
-
-            ctx.font = '600 36px "Plus Jakarta Sans", sans-serif';
-            ctx.fillStyle = t.title;
+            ctx.font = '600 36px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.title;
             ctx.fillText(dateText, leftColX, footerBaselineY - 22);
-
-            ctx.strokeStyle = t.borderOuter;
-            ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.moveTo(leftColX, footerBaselineY + 18);
-            ctx.lineTo(leftColX + 560, footerBaselineY + 18);
-            ctx.stroke();
-
-            ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
-            ctx.fillStyle = t.muted;
+            ctx.strokeStyle = t.borderOuter; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(leftColX, footerBaselineY + 18); ctx.lineTo(leftColX + 560, footerBaselineY + 18); ctx.stroke();
+            ctx.font = '600 28px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.muted;
             ctx.fillText(certNoText.toUpperCase(), leftColX, footerBaselineY + 62);
 
-            // KOLOM TENGAH: Segel Resmi
             drawOfficialSeal(CENTER_X, footerBaselineY - 6, t, sealTop, sealMid, sealBot);
 
-            // KOLOM KANAN: Tanda Tangan Script, Garis, Nama/Jabatan
             ctx.textAlign = 'right';
-            ctx.textBaseline = 'middle';
-
-            ctx.font = '400 108px "Great Vibes", cursive';
-            ctx.fillStyle = t.accent;
+            ctx.font = '400 108px "Great Vibes", cursive'; ctx.fillStyle = t.accent;
             ctx.fillText(signerName, rightColX - 18, footerBaselineY - 66);
-
-            ctx.strokeStyle = t.borderOuter;
-            ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.moveTo(rightColX - 660, footerBaselineY + 18);
-            ctx.lineTo(rightColX, footerBaselineY + 18);
-            ctx.stroke();
-
-            ctx.font = '600 32px "Plus Jakarta Sans", sans-serif';
-            ctx.fillStyle = t.title;
+            ctx.strokeStyle = t.borderOuter; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(rightColX - 660, footerBaselineY + 18); ctx.lineTo(rightColX, footerBaselineY + 18); ctx.stroke();
+            ctx.font = '600 32px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.title;
             ctx.fillText(signerRole, rightColX, footerBaselineY + 60);
-
-            ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
-            ctx.fillStyle = t.muted;
+            ctx.font = '600 24px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = t.muted;
             ctx.fillText(footerTag, rightColX, footerBaselineY + 102);
-
             ctx.textAlign = 'center';
         }
 
-        // Fungsi Switch Tema
         function setTheme(themeName) {
             currentTheme = themeName;
             if (themeName === 'silver') {
@@ -1103,17 +873,49 @@
             renderCertificate();
         }
 
-        // Event Listeners Kontrol
         btnThemeSilver.addEventListener('click', () => setTheme('silver'));
         btnThemeGold.addEventListener('click', () => setTheme('gold'));
 
+        btnApplyAssets.addEventListener('click', () => {
+            if (inputLogoUrl.value.trim()) {
+                loadImageSmart(customLogoImg, (r, t) => { customLogoReady = r; customLogoTainted = t; }, inputLogoUrl.value);
+            }
+            if (inputBgUrl.value.trim()) {
+                loadImageSmart(customBgImg, (r, t) => { customBgReady = r; customBgTainted = t; }, inputBgUrl.value);
+            }
+        });
+
+        btnResetAssets.addEventListener('click', () => {
+            inputLogoUrl.value = DEFAULT_LOGO_URL;
+            inputBgUrl.value = DEFAULT_BG_URL;
+            inputLogoFile.value = '';
+            inputBgFile.value = '';
+            loadDefaultAssets();
+        });
+
+        function handleFileUpload(fileInput, img, setState) {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                if (typeof ev.target.result === 'string') {
+                    loadImageSmart(img, setState, ev.target.result);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        inputLogoFile.addEventListener('change', () => handleFileUpload(inputLogoFile, customLogoImg, (r, t) => { customLogoReady = r; customLogoTainted = t; }));
+        inputBgFile.addEventListener('change', () => handleFileUpload(inputBgFile, customBgImg, (r, t) => { customBgReady = r; customBgTainted = t; }));
+
+        btnTemplateMode.addEventListener('click', () => {
+            inputName.value = '';
+            renderCertificate();
+        });
+
         selectCategory.addEventListener('change', (e) => {
             const val = e.target.value;
-            if (val === 'custom') {
-                inputCategoryTitle.focus();
-                renderCertificate();
-                return;
-            }
+            if (val === 'custom') { inputCategoryTitle.focus(); renderCertificate(); return; }
             const data = nominationData[val];
             if (data) {
                 inputCategoryTitle.value = data.title;
@@ -1127,91 +929,66 @@
         });
 
         selectRank.addEventListener('change', (e) => {
-            if (e.target.value === 'custom') {
-                inputCustomRank.classList.remove('hidden');
-                inputCustomRank.focus();
-            } else {
-                inputCustomRank.classList.add('hidden');
-            }
+            inputCustomRank.classList.toggle('hidden', e.target.value !== 'custom');
+            if (e.target.value === 'custom') inputCustomRank.focus();
             renderCertificate();
         });
 
-        // Jika teks kategori diubah manual, otomatis set dropdown ke "custom"
-        inputCategoryTitle.addEventListener('input', () => {
-            selectCategory.value = 'custom';
-            renderCertificate();
-        });
+        inputCategoryTitle.addEventListener('input', () => { selectCategory.value = 'custom'; renderCertificate(); });
 
         [
-            inputCustomRank,
-            inputName,
-            inputDesc,
-            inputRewardPrefix,
-            inputReward,
-            inputDate,
-            inputCertNo,
-            inputSignerName,
-            inputSignerRole,
-            inputOrgName,
-            inputSubEvent,
-            inputMainTitle,
-            inputIntroText,
-            inputCategoryLabel,
-            inputSealTop,
-            inputSealMid,
-            inputSealBot,
-            inputFooterTag
+            inputCustomRank, inputName, inputDesc, inputRewardPrefix, inputReward,
+            inputDate, inputCertNo, inputSignerName, inputSignerRole,
+            inputOrgName, inputSubEvent, inputMainTitle, inputIntroText,
+            inputCategoryLabel, inputSealTop, inputSealMid, inputSealBot, inputFooterTag
         ].forEach(el => el.addEventListener('input', renderCertificate));
-
         toggleReward.addEventListener('change', renderCertificate);
 
-        // Helper nama file aman
         function getFileName(ext) {
-            const safe = (inputName.value || 'Penerima').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
-            return `Sertifikat_GoCamp_${safe}.${ext}`;
+            const rankPart = (getActiveRank() || 'TOP_1').replace(/[^a-zA-Z0-9_-]+/g, '_');
+            const catPart = (stripRankPrefix(inputCategoryTitle.value) || 'NOMINASI').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+            return `Sertifikat_GoCamp_${rankPart}_${catPart}.${ext}`;
         }
 
-        // Print A4 Landscape
+        function exportCanvasDataUrl() {
+            renderCertificate();
+            try {
+                return canvas.toDataURL('image/png', 1.0);
+            } catch (_) {
+                alert('Ekspor diblokir CORS dari URL ImgBB. Gunakan tombol Upload File PNG/JPG di panel Sumber Gambar agar PNG/PDF/Print tetap bisa diekspor.');
+                return null;
+            }
+        }
+
         document.getElementById('btnPrint').addEventListener('click', () => {
-            renderCertificate();
-            const printImg = document.getElementById('printImage');
-            printImg.src = canvas.toDataURL('image/png', 1.0);
-            setTimeout(() => {
-                window.print();
-            }, 150);
+            const dataUrl = exportCanvasDataUrl();
+            if (!dataUrl) return;
+            document.getElementById('printImage').src = dataUrl;
+            setTimeout(() => window.print(), 150);
         });
 
-        // Download PNG HD (3508 x 2480 px)
         document.getElementById('btnDownloadPNG').addEventListener('click', () => {
-            renderCertificate();
-            const link = document.createElement('a');
-            link.download = getFileName('png');
-            link.href = canvas.toDataURL('image/png', 1.0);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            const dataUrl = exportCanvasDataUrl();
+            if (!dataUrl) return;
+            const a = document.createElement('a');
+            a.download = getFileName('png');
+            a.href = dataUrl;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
         });
 
-        // Download PDF A4 Landscape (297 x 210 mm)
         document.getElementById('btnDownloadPDF').addEventListener('click', () => {
-            renderCertificate();
+            const dataUrl = exportCanvasDataUrl();
+            if (!dataUrl) return;
             const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF({
-                orientation: 'landscape',
-                unit: 'mm',
-                format: 'a4'
-            });
-            const imgData = canvas.toDataURL('image/png', 1.0);
-            pdf.addImage(imgData, 'PNG', 0, 0, 297, 210, undefined, 'FAST');
+            const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            pdf.addImage(dataUrl, 'PNG', 0, 0, 297, 210, undefined, 'FAST');
             pdf.save(getFileName('pdf'));
         });
 
-        // Render awal + render ulang setelah Google Fonts selesai dimuat
+        loadDefaultAssets();
         renderCertificate();
         if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(() => {
-                renderCertificate();
-            });
+            document.fonts.ready.then(() => renderCertificate());
         }
     </script>
 </body>
